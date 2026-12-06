@@ -276,6 +276,86 @@ html[data-msop-enabled="true"] .popover-region-footer-container {
   color: var(--msop-text-primary);
 }
 
+html[data-msop-enabled="true"] .popover-region .popover-region-toggle::before {
+  border-bottom-color: var(--msop-modal-border);
+}
+
+html[data-msop-enabled="true"] .popover-region .popover-region-toggle::after {
+  border-bottom-color: var(--msop-modal-header-bg);
+}
+
+html[data-msop-enabled="true"] .popover-region-header-actions :is(a, button, .btn-link) {
+  color: var(--msop-text-secondary);
+  border-radius: var(--msop-radius-xs);
+}
+
+html[data-msop-enabled="true"] .popover-region-header-actions :is(a, button, .btn-link):hover {
+  color: var(--msop-text-primary);
+  background-color: var(--msop-surface-elevated-3);
+}
+
+html[data-msop-enabled="true"] .popover-region-content-container,
+html[data-msop-enabled="true"] .popover-region-content,
+html[data-msop-enabled="true"] .popover-region .empty-message {
+  background-color: var(--msop-modal-bg);
+  color: var(--msop-text-secondary);
+}
+
+html[data-msop-enabled="true"] .content-item-container {
+  background-color: var(--msop-modal-bg);
+  color: var(--msop-text-primary);
+  border-bottom: var(--msop-border-width) solid var(--msop-border-subtle);
+}
+
+html[data-msop-enabled="true"] .content-item-container.unread {
+  background-color: var(--msop-surface-elevated-2);
+  color: var(--msop-text-primary);
+  border-inline-start: 3px solid var(--msop-accent-primary);
+}
+
+html[data-msop-enabled="true"] .content-item-container:hover,
+html[data-msop-enabled="true"] .content-item-container.unread:hover,
+html[data-msop-enabled="true"] .content-item-container.selected {
+  background-color: var(--msop-accent-subtle);
+  color: var(--msop-text-primary);
+  border-bottom-color: var(--msop-border-default);
+}
+
+html[data-msop-enabled="true"] .content-item-container .content-item-footer .timestamp,
+html[data-msop-enabled="true"] .content-item-container:hover .content-item-footer .timestamp,
+html[data-msop-enabled="true"] .content-item-container.selected .content-item-footer .timestamp {
+  color: var(--msop-text-muted);
+}
+
+html[data-msop-enabled="true"] .content-item-container .view-more,
+html[data-msop-enabled="true"] .content-item-container:hover .view-more {
+  color: var(--msop-accent-text);
+}
+
+html[data-msop-enabled="true"] .content-item-container .notification-image img,
+html[data-msop-enabled="true"] .questionflagimage {
+  filter: var(--msop-mono-icon-filter);
+}
+
+html[data-msop-enabled="true"] .notification-area {
+  background-color: var(--msop-card-bg);
+  border-color: var(--msop-card-border);
+  color: var(--msop-text-primary);
+}
+
+html[data-msop-enabled="true"] .notification-area .control-area,
+html[data-msop-enabled="true"] .notification-area .content-area,
+html[data-msop-enabled="true"] .notification-area .content-area .header,
+html[data-msop-enabled="true"] .notification-area .content-area .toggle-mode {
+  background-color: var(--msop-card-bg);
+  border-color: var(--msop-border-subtle);
+  color: var(--msop-text-primary);
+}
+
+html[data-msop-enabled="true"] .notification-area .content-area .header .timestamp {
+  color: var(--msop-text-muted);
+}
+
 html[data-msop-enabled="true"] .dropdown-item {
   color: var(--msop-text-primary);
   border-radius: var(--msop-radius-xs);
@@ -556,7 +636,9 @@ html[data-msop-enabled="true"] .btn-footer-popover.bg-secondary:hover {
   border-color: var(--msop-border-strong);
 }
 
-html[data-msop-enabled="true"] .activity-item {
+html[data-msop-enabled="true"] .activity-item,
+html[data-msop-enabled="true"] body:not(.editing) .activity-item,
+html[data-msop-enabled="true"] .section-list .section .section-item .activity:last-child > .activity-item {
   background-color: var(--msop-card-bg);
   border: var(--msop-border-width) solid var(--msop-card-border);
   border-radius: var(--msop-radius-md);
@@ -564,9 +646,34 @@ html[data-msop-enabled="true"] .activity-item {
   margin-block-end: var(--msop-space-xs);
 }
 
-html[data-msop-enabled="true"] .activity-item:hover {
+html[data-msop-enabled="true"] .activity-item:hover,
+html[data-msop-enabled="true"] body:not(.editing) .activity-item:hover {
   background-color: var(--msop-card-bg-hover);
   border-color: var(--msop-border-default);
+}
+
+html[data-msop-enabled="true"] .activity-item.hiddenactivity {
+  background-color: var(--msop-surface-elevated-2);
+}
+
+html[data-msop-enabled="true"] .activity-item .activity-altcontent.activity-description,
+html[data-msop-enabled="true"] .activity-item .activity-afterlink {
+  border-top-color: var(--msop-border-subtle);
+}
+
+html[data-msop-enabled="true"] .activityiconcontainer {
+  filter: var(--msop-icon-container-filter);
+  background-color: var(--msop-surface-elevated-2);
+  border-radius: var(--msop-radius-sm);
+  padding: var(--msop-space-2xs);
+  box-sizing: content-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html[data-msop-enabled="true"] .activityiconcontainer .activityicon.nofilter {
+  filter: var(--msop-mono-icon-filter);
 }
 
 html[data-msop-enabled="true"] .activity-item .activity-description,
@@ -818,6 +925,7 @@ html[data-msop-enabled="true"] .btn-primary:active:not(:disabled) {
 html[data-msop-enabled="true"] .btn-secondary,
 html[data-msop-enabled="true"] .btn-outline-secondary,
 html[data-msop-enabled="true"] .btn-light,
+html[data-msop-enabled="true"] .simplesearchform .btn-submit,
 html[data-msop-enabled="true"] .select-menu .btn.dropdown-toggle,
 html[data-msop-enabled="true"] .tertiary-navigation .btn.dropdown-toggle,
 html[data-msop-enabled="true"] :is(button, input[type="submit"], input[type="button"]):not(.btn-primary, .btn-link, .btn-danger, .btn-success, .btn-warning, .btn-info, .qnbutton, .msop-header-toggle, .btn-close) {
@@ -829,6 +937,7 @@ html[data-msop-enabled="true"] :is(button, input[type="submit"], input[type="but
 html[data-msop-enabled="true"] .btn-secondary:hover:not(:disabled),
 html[data-msop-enabled="true"] .btn-outline-secondary:hover:not(:disabled),
 html[data-msop-enabled="true"] .btn-light:hover:not(:disabled),
+html[data-msop-enabled="true"] .simplesearchform .btn-submit:hover:not(:disabled),
 html[data-msop-enabled="true"] .select-menu .btn.dropdown-toggle:hover:not(:disabled),
 html[data-msop-enabled="true"] .tertiary-navigation .btn.dropdown-toggle:hover:not(:disabled),
 html[data-msop-enabled="true"] :is(button, input[type="submit"], input[type="button"]):not(.btn-primary, .btn-link, .btn-danger, .btn-success, .btn-warning, .btn-info, .qnbutton, .msop-header-toggle, .btn-close):hover:not(:disabled) {
@@ -954,11 +1063,66 @@ html[data-msop-enabled="true"] .alert-danger {
    Messages Drawer, Modals, YUI Dialogs & Login Page
    ========================================================================== */
 html[data-msop-enabled="true"] [data-region="right-hand-drawer"].drawer,
-html[data-msop-enabled="true"] [data-region="right-hand-drawer"].drawer.bg-white,
+html[data-msop-enabled="true"] [data-region="right-hand-drawer"].drawer.bg-white {
+  background-color: var(--msop-modal-bg) !important;
+  color: var(--msop-text-primary);
+  border-color: var(--msop-modal-border);
+  inset-block-start: 0;
+  block-size: 100dvh;
+  z-index: 1032;
+}
+
 html[data-msop-enabled="true"] .message-app {
   background-color: var(--msop-modal-bg) !important;
   color: var(--msop-text-primary);
   border-color: var(--msop-modal-border);
+}
+
+html[data-msop-enabled="true"] .message-app :is(.bg-white, .bg-light) {
+  background-color: var(--msop-modal-bg) !important;
+  color: var(--msop-text-primary) !important;
+}
+
+html[data-msop-enabled="true"] .message-app .text-dark {
+  color: var(--msop-text-primary) !important;
+}
+
+html[data-msop-enabled="true"] .message-app :is(.header-container, .footer-container) {
+  background-color: var(--msop-modal-header-bg);
+  border-color: var(--msop-border-subtle);
+  color: var(--msop-text-primary);
+}
+
+html[data-msop-enabled="true"] .message-app .message.send {
+  background-color: var(--msop-accent-subtle);
+  color: var(--msop-text-primary);
+}
+
+html[data-msop-enabled="true"] .message-app .message.send .tail {
+  border-bottom-color: var(--msop-accent-subtle);
+}
+
+html[data-msop-enabled="true"] .message-app .message.send .time {
+  color: var(--msop-text-secondary);
+}
+
+html[data-msop-enabled="true"] .message-app .message.received {
+  background-color: var(--msop-surface-elevated-2);
+  color: var(--msop-text-primary);
+}
+
+html[data-msop-enabled="true"] .message-app .message.received .tail {
+  border-bottom-color: var(--msop-surface-elevated-2);
+}
+
+html[data-msop-enabled="true"] .message-app .message.received .time,
+html[data-msop-enabled="true"] .message-app .day {
+  color: var(--msop-text-muted);
+}
+
+html[data-msop-enabled="true"] .message-app .list-group .list-group-item:hover {
+  background-color: var(--msop-surface-elevated-3);
+  color: var(--msop-text-primary);
 }
 
 html[data-msop-enabled="true"] .modal-backdrop,
@@ -1018,7 +1182,7 @@ html[data-msop-enabled="true"] #page-footer .footer-content-popover {
 }
 
 /* Dark-mode Image Comfort (gentle dim on content photos, skip icons & logos) */
-html[data-msop-enabled="true"] :where(#region-main, .course-content, .forumpost) img:not(.icon, .userpicture, .logo, #logoimage) {
+html[data-msop-enabled="true"] :where(#region-main, .course-content, .forumpost) img:not(.icon, .activityicon, [data-region="activity-icon"], .userpicture, .logo, #logoimage, .questionflagimage) {
   filter: var(--msop-media-filter);
   border-radius: var(--msop-radius-sm);
 }
