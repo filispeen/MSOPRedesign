@@ -1,0 +1,433 @@
+/* ==========================================================================
+   Tier 2: Semantic / Alias Tokens & Themes
+   Supports: auto, light, dark, muted, high-contrast + 4 WCAG-verified accents
+   Maps semantic tokens to Bootstrap 5.3.3 variables (--bs-*)
+   ========================================================================== */
+
+html:where([data-msop-enabled="true"], [data-msop-popup="true"]) {
+  color-scheme: light dark;
+
+  /* Light Semantic Defaults */
+  --msop-surface-canvas: var(--msop-color-neutral-50);
+  --msop-surface-base: var(--msop-color-neutral-0);
+  --msop-surface-elevated-1: var(--msop-color-neutral-0);
+  --msop-surface-elevated-2: var(--msop-color-neutral-100);
+  --msop-surface-elevated-3: var(--msop-color-neutral-150);
+  --msop-surface-scrim: var(--msop-color-scrim-light);
+
+  --msop-text-primary: var(--msop-color-neutral-850);
+  --msop-text-secondary: var(--msop-color-neutral-700);
+  --msop-text-muted: var(--msop-color-neutral-600);
+
+  --msop-border-subtle: var(--msop-color-neutral-250);
+  --msop-border-default: var(--msop-color-neutral-500);
+  --msop-border-strong: var(--msop-color-neutral-700);
+  --msop-border-width: var(--msop-border-width-thin);
+
+  --msop-elevation-card: var(--msop-shadow-sm);
+  --msop-elevation-overlay: var(--msop-shadow-lg);
+
+  /* Accent Default (KNUTD Light) */
+  --msop-accent-primary: var(--msop-color-knutd-600);
+  --msop-accent-hover: var(--msop-color-knutd-650);
+  --msop-accent-active: var(--msop-color-knutd-700);
+  --msop-accent-subtle: var(--msop-color-knutd-100);
+  --msop-accent-text: var(--msop-color-knutd-600);
+  --msop-text-on-accent: var(--msop-color-neutral-0);
+  --msop-focus-ring: var(--msop-color-knutd-600);
+
+  /* Status Colors (Light) */
+  --msop-status-success-fg: var(--msop-color-success-700);
+  --msop-status-success-bg: var(--msop-color-success-100);
+  --msop-status-success-border: var(--msop-color-success-400);
+
+  --msop-status-warning-fg: var(--msop-color-warning-700);
+  --msop-status-warning-bg: var(--msop-color-warning-100);
+  --msop-status-warning-border: var(--msop-color-warning-400);
+
+  --msop-status-error-fg: var(--msop-color-error-700);
+  --msop-status-error-bg: var(--msop-color-error-100);
+  --msop-status-error-border: var(--msop-color-error-400);
+
+  --msop-status-info-fg: var(--msop-color-info-700);
+  --msop-status-info-bg: var(--msop-color-info-100);
+  --msop-status-info-border: var(--msop-color-info-400);
+
+  /* Media & Logo Comfort */
+  --msop-logo-plate-bg: transparent;
+  --msop-logo-plate-pad: var(--msop-space-0);
+  --msop-media-filter: none;
+
+  /* Scrollbar Tokens */
+  --msop-scrollbar-track: var(--msop-surface-elevated-2);
+  --msop-scrollbar-thumb: var(--msop-border-default);
+
+  /* Bootstrap 5.3.3 Bridge */
+  --bs-body-font-family: var(--msop-font-sans);
+  --bs-body-font-size: var(--msop-font-size-base);
+  --bs-body-line-height: var(--msop-line-height-normal);
+  --bs-body-bg: var(--msop-surface-canvas);
+  --bs-body-color: var(--msop-text-primary);
+  --bs-emphasis-color: var(--msop-text-primary);
+  --bs-secondary-color: var(--msop-text-secondary);
+  --bs-tertiary-color: var(--msop-text-muted);
+  --bs-secondary-bg: var(--msop-surface-elevated-2);
+  --bs-tertiary-bg: var(--msop-surface-elevated-3);
+  --bs-border-color: var(--msop-border-subtle);
+  --bs-border-color-translucent: var(--msop-border-subtle);
+  --bs-link-color: var(--msop-accent-text);
+  --bs-link-hover-color: var(--msop-accent-hover);
+  --bs-primary: var(--msop-accent-primary);
+  --bs-card-bg: var(--msop-surface-elevated-1);
+  --bs-card-border-color: var(--msop-border-subtle);
+  --bs-card-color: var(--msop-text-primary);
+  --bs-dropdown-bg: var(--msop-surface-elevated-1);
+  --bs-dropdown-color: var(--msop-text-primary);
+  --bs-dropdown-border-color: var(--msop-border-subtle);
+  --bs-dropdown-link-color: var(--msop-text-primary);
+  --bs-dropdown-link-hover-bg: var(--msop-surface-elevated-2);
+  --bs-dropdown-link-hover-color: var(--msop-text-primary);
+  --bs-dropdown-link-active-bg: var(--msop-accent-primary);
+  --bs-dropdown-link-active-color: var(--msop-text-on-accent);
+  --bs-modal-bg: var(--msop-surface-elevated-1);
+  --bs-modal-border-color: var(--msop-border-subtle);
+  --bs-modal-color: var(--msop-text-primary);
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--msop-text-primary);
+  --bs-table-border-color: var(--msop-border-subtle);
+  --bs-table-striped-bg: var(--msop-surface-elevated-2);
+  --bs-table-striped-color: var(--msop-text-primary);
+  --bs-table-hover-bg: var(--msop-surface-elevated-3);
+  --bs-table-hover-color: var(--msop-text-primary);
+  --bs-code-color: var(--msop-accent-text);
+}
+
+/* Explicit Light */
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Accent Variants for Light & Muted */
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-accent="indigo"] {
+  --msop-accent-primary: var(--msop-color-indigo-600);
+  --msop-accent-hover: var(--msop-color-indigo-650);
+  --msop-accent-active: var(--msop-color-indigo-700);
+  --msop-accent-subtle: var(--msop-color-indigo-100);
+  --msop-accent-text: var(--msop-color-indigo-600);
+  --msop-text-on-accent: var(--msop-color-neutral-0);
+  --msop-focus-ring: var(--msop-color-indigo-600);
+}
+
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-accent="teal"] {
+  --msop-accent-primary: var(--msop-color-teal-600);
+  --msop-accent-hover: var(--msop-color-teal-650);
+  --msop-accent-active: var(--msop-color-teal-700);
+  --msop-accent-subtle: var(--msop-color-teal-100);
+  --msop-accent-text: var(--msop-color-teal-600);
+  --msop-text-on-accent: var(--msop-color-neutral-0);
+  --msop-focus-ring: var(--msop-color-teal-600);
+}
+
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-accent="emerald"] {
+  --msop-accent-primary: var(--msop-color-emerald-600);
+  --msop-accent-hover: var(--msop-color-emerald-650);
+  --msop-accent-active: var(--msop-color-emerald-700);
+  --msop-accent-subtle: var(--msop-color-emerald-100);
+  --msop-accent-text: var(--msop-color-emerald-600);
+  --msop-text-on-accent: var(--msop-color-neutral-0);
+  --msop-focus-ring: var(--msop-color-emerald-600);
+}
+
+/* ==========================================================================
+   Muted Theme (Warm paper surface, reduced glare)
+   ========================================================================== */
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-theme="muted"] {
+  color-scheme: light;
+
+  --msop-surface-canvas: var(--msop-color-muted-canvas);
+  --msop-surface-base: var(--msop-color-muted-surface-1);
+  --msop-surface-elevated-1: var(--msop-color-muted-surface-1);
+  --msop-surface-elevated-2: var(--msop-color-muted-surface-2);
+  --msop-surface-elevated-3: var(--msop-color-muted-surface-3);
+  --msop-surface-scrim: var(--msop-color-scrim-muted);
+
+  --msop-text-primary: var(--msop-color-muted-text-primary);
+  --msop-text-secondary: var(--msop-color-muted-text-secondary);
+  --msop-text-muted: var(--msop-color-muted-text-muted);
+
+  --msop-border-subtle: var(--msop-color-muted-border-subtle);
+  --msop-border-default: var(--msop-color-muted-border-default);
+  --msop-border-strong: var(--msop-color-muted-border-strong);
+}
+
+/* ==========================================================================
+   Dark Theme (Base #121212, elevation via Surface 1/2/3, desaturated accents)
+   Applies for data-theme="dark" OR data-theme="auto" when OS prefers dark
+   ========================================================================== */
+html:where([data-msop-enabled="true"], [data-msop-popup="true"]):is([data-theme="dark"], [data-theme="auto"][data-resolved-theme="dark"]) {
+  color-scheme: dark;
+
+  --msop-surface-canvas: var(--msop-color-dark-canvas);
+  --msop-surface-base: var(--msop-color-dark-surface-1);
+  --msop-surface-elevated-1: var(--msop-color-dark-surface-1);
+  --msop-surface-elevated-2: var(--msop-color-dark-surface-2);
+  --msop-surface-elevated-3: var(--msop-color-dark-surface-3);
+  --msop-surface-scrim: var(--msop-color-scrim-dark);
+
+  --msop-text-primary: var(--msop-color-dark-text-primary);
+  --msop-text-secondary: var(--msop-color-dark-text-secondary);
+  --msop-text-muted: var(--msop-color-dark-text-muted);
+
+  --msop-border-subtle: var(--msop-color-dark-border-subtle);
+  --msop-border-default: var(--msop-color-dark-border-default);
+  --msop-border-strong: var(--msop-color-dark-border-strong);
+
+  --msop-elevation-card: none;
+  --msop-elevation-overlay: 0 12px 32px var(--msop-color-scrim-dark);
+
+  --msop-accent-primary: var(--msop-color-knutd-300);
+  --msop-accent-hover: var(--msop-color-knutd-250);
+  --msop-accent-active: var(--msop-color-knutd-350);
+  --msop-accent-subtle: var(--msop-color-knutd-alpha-16);
+  --msop-accent-text: var(--msop-color-knutd-250);
+  --msop-text-on-accent: var(--msop-color-knutd-950);
+  --msop-focus-ring: var(--msop-color-knutd-250);
+
+  --msop-status-success-fg: var(--msop-color-success-300);
+  --msop-status-success-bg: var(--msop-color-success-alpha);
+  --msop-status-success-border: var(--msop-color-success-400);
+
+  --msop-status-warning-fg: var(--msop-color-warning-300);
+  --msop-status-warning-bg: var(--msop-color-warning-alpha);
+  --msop-status-warning-border: var(--msop-color-warning-400);
+
+  --msop-status-error-fg: var(--msop-color-error-300);
+  --msop-status-error-bg: var(--msop-color-error-alpha);
+  --msop-status-error-border: var(--msop-color-error-400);
+
+  --msop-status-info-fg: var(--msop-color-info-300);
+  --msop-status-info-bg: var(--msop-color-info-alpha);
+  --msop-status-info-border: var(--msop-color-info-400);
+
+  --msop-logo-plate-bg: var(--msop-color-neutral-100);
+  --msop-logo-plate-pad: var(--msop-space-2xs) var(--msop-space-xs);
+  --msop-media-filter: brightness(0.9) contrast(0.96);
+}
+
+/* Native CSS fallback when JS hasn't updated data-resolved-theme yet */
+@media (prefers-color-scheme: dark) {
+  html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-theme="auto"] {
+    color-scheme: dark;
+
+    --msop-surface-canvas: var(--msop-color-dark-canvas);
+    --msop-surface-base: var(--msop-color-dark-surface-1);
+    --msop-surface-elevated-1: var(--msop-color-dark-surface-1);
+    --msop-surface-elevated-2: var(--msop-color-dark-surface-2);
+    --msop-surface-elevated-3: var(--msop-color-dark-surface-3);
+    --msop-surface-scrim: var(--msop-color-scrim-dark);
+
+    --msop-text-primary: var(--msop-color-dark-text-primary);
+    --msop-text-secondary: var(--msop-color-dark-text-secondary);
+    --msop-text-muted: var(--msop-color-dark-text-muted);
+
+    --msop-border-subtle: var(--msop-color-dark-border-subtle);
+    --msop-border-default: var(--msop-color-dark-border-default);
+    --msop-border-strong: var(--msop-color-dark-border-strong);
+
+    --msop-elevation-card: none;
+    --msop-elevation-overlay: 0 12px 32px var(--msop-color-scrim-dark);
+
+    --msop-accent-primary: var(--msop-color-knutd-300);
+    --msop-accent-hover: var(--msop-color-knutd-250);
+    --msop-accent-active: var(--msop-color-knutd-350);
+    --msop-accent-subtle: var(--msop-color-knutd-alpha-16);
+    --msop-accent-text: var(--msop-color-knutd-250);
+    --msop-text-on-accent: var(--msop-color-knutd-950);
+    --msop-focus-ring: var(--msop-color-knutd-250);
+
+    --msop-status-success-fg: var(--msop-color-success-300);
+    --msop-status-success-bg: var(--msop-color-success-alpha);
+    --msop-status-success-border: var(--msop-color-success-400);
+
+    --msop-status-warning-fg: var(--msop-color-warning-300);
+    --msop-status-warning-bg: var(--msop-color-warning-alpha);
+    --msop-status-warning-border: var(--msop-color-warning-400);
+
+    --msop-status-error-fg: var(--msop-color-error-300);
+    --msop-status-error-bg: var(--msop-color-error-alpha);
+    --msop-status-error-border: var(--msop-color-error-400);
+
+    --msop-status-info-fg: var(--msop-color-info-300);
+    --msop-status-info-bg: var(--msop-color-info-alpha);
+    --msop-status-info-border: var(--msop-color-info-400);
+
+    --msop-logo-plate-bg: var(--msop-color-neutral-100);
+    --msop-logo-plate-pad: var(--msop-space-2xs) var(--msop-space-xs);
+    --msop-media-filter: brightness(0.9) contrast(0.96);
+  }
+}
+
+html:where([data-msop-enabled="true"], [data-msop-popup="true"]):is([data-theme="dark"], [data-theme="auto"][data-resolved-theme="dark"])[data-accent="indigo"] {
+  --msop-accent-primary: var(--msop-color-indigo-300);
+  --msop-accent-hover: var(--msop-color-indigo-250);
+  --msop-accent-active: var(--msop-color-indigo-350);
+  --msop-accent-subtle: var(--msop-color-indigo-alpha-16);
+  --msop-accent-text: var(--msop-color-indigo-250);
+  --msop-text-on-accent: var(--msop-color-indigo-950);
+  --msop-focus-ring: var(--msop-color-indigo-250);
+}
+
+html:where([data-msop-enabled="true"], [data-msop-popup="true"]):is([data-theme="dark"], [data-theme="auto"][data-resolved-theme="dark"])[data-accent="teal"] {
+  --msop-accent-primary: var(--msop-color-teal-300);
+  --msop-accent-hover: var(--msop-color-teal-250);
+  --msop-accent-active: var(--msop-color-teal-350);
+  --msop-accent-subtle: var(--msop-color-teal-alpha-16);
+  --msop-accent-text: var(--msop-color-teal-250);
+  --msop-text-on-accent: var(--msop-color-teal-950);
+  --msop-focus-ring: var(--msop-color-teal-250);
+}
+
+html:where([data-msop-enabled="true"], [data-msop-popup="true"]):is([data-theme="dark"], [data-theme="auto"][data-resolved-theme="dark"])[data-accent="emerald"] {
+  --msop-accent-primary: var(--msop-color-emerald-300);
+  --msop-accent-hover: var(--msop-color-emerald-250);
+  --msop-accent-active: var(--msop-color-emerald-350);
+  --msop-accent-subtle: var(--msop-color-emerald-alpha-16);
+  --msop-accent-text: var(--msop-color-emerald-250);
+  --msop-text-on-accent: var(--msop-color-emerald-950);
+  --msop-focus-ring: var(--msop-color-emerald-250);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-theme="auto"][data-accent="indigo"] {
+    --msop-accent-primary: var(--msop-color-indigo-300);
+    --msop-accent-hover: var(--msop-color-indigo-250);
+    --msop-accent-active: var(--msop-color-indigo-350);
+    --msop-accent-subtle: var(--msop-color-indigo-alpha-16);
+    --msop-accent-text: var(--msop-color-indigo-250);
+    --msop-text-on-accent: var(--msop-color-indigo-950);
+    --msop-focus-ring: var(--msop-color-indigo-250);
+  }
+
+  html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-theme="auto"][data-accent="teal"] {
+    --msop-accent-primary: var(--msop-color-teal-300);
+    --msop-accent-hover: var(--msop-color-teal-250);
+    --msop-accent-active: var(--msop-color-teal-350);
+    --msop-accent-subtle: var(--msop-color-teal-alpha-16);
+    --msop-accent-text: var(--msop-color-teal-250);
+    --msop-text-on-accent: var(--msop-color-teal-950);
+    --msop-focus-ring: var(--msop-color-teal-250);
+  }
+
+  html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-theme="auto"][data-accent="emerald"] {
+    --msop-accent-primary: var(--msop-color-emerald-300);
+    --msop-accent-hover: var(--msop-color-emerald-250);
+    --msop-accent-active: var(--msop-color-emerald-350);
+    --msop-accent-subtle: var(--msop-color-emerald-alpha-16);
+    --msop-accent-text: var(--msop-color-emerald-250);
+    --msop-text-on-accent: var(--msop-color-emerald-950);
+    --msop-focus-ring: var(--msop-color-emerald-250);
+  }
+}
+
+/* ==========================================================================
+   High-Contrast Theme (WCAG AAA >= 7:1 text, distinct 2px borders)
+   ========================================================================== */
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-theme="high-contrast"] {
+  color-scheme: dark;
+
+  --msop-surface-canvas: var(--msop-color-hc-canvas);
+  --msop-surface-base: var(--msop-color-hc-surface-1);
+  --msop-surface-elevated-1: var(--msop-color-hc-surface-1);
+  --msop-surface-elevated-2: var(--msop-color-hc-surface-2);
+  --msop-surface-elevated-3: var(--msop-color-hc-surface-3);
+  --msop-surface-scrim: var(--msop-color-scrim-hc);
+
+  --msop-text-primary: var(--msop-color-hc-text-primary);
+  --msop-text-secondary: var(--msop-color-hc-text-secondary);
+  --msop-text-muted: var(--msop-color-hc-text-muted);
+
+  --msop-border-subtle: var(--msop-color-hc-border-default);
+  --msop-border-default: var(--msop-color-hc-border-strong);
+  --msop-border-strong: var(--msop-color-hc-border-strong);
+  --msop-border-width: var(--msop-border-width-thick);
+
+  --msop-elevation-card: none;
+  --msop-elevation-overlay: none;
+
+  --msop-accent-primary: var(--msop-color-knutd-200);
+  --msop-accent-hover: var(--msop-color-knutd-150);
+  --msop-accent-active: var(--msop-color-knutd-200);
+  --msop-accent-subtle: var(--msop-color-knutd-alpha-24);
+  --msop-accent-text: var(--msop-color-knutd-150);
+  --msop-text-on-accent: var(--msop-color-hc-canvas);
+  --msop-focus-ring: var(--msop-color-hc-text-primary);
+
+  --msop-status-success-fg: var(--msop-color-success-200);
+  --msop-status-success-bg: var(--msop-color-hc-surface-2);
+  --msop-status-success-border: var(--msop-color-success-200);
+
+  --msop-status-warning-fg: var(--msop-color-warning-200);
+  --msop-status-warning-bg: var(--msop-color-hc-surface-2);
+  --msop-status-warning-border: var(--msop-color-warning-200);
+
+  --msop-status-error-fg: var(--msop-color-error-200);
+  --msop-status-error-bg: var(--msop-color-hc-surface-2);
+  --msop-status-error-border: var(--msop-color-error-200);
+
+  --msop-status-info-fg: var(--msop-color-info-200);
+  --msop-status-info-bg: var(--msop-color-hc-surface-2);
+  --msop-status-info-border: var(--msop-color-info-200);
+
+  --msop-logo-plate-bg: var(--msop-color-neutral-0);
+  --msop-logo-plate-pad: var(--msop-space-2xs) var(--msop-space-xs);
+  --msop-media-filter: none;
+}
+
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-theme="high-contrast"][data-accent="indigo"] {
+  --msop-accent-primary: var(--msop-color-indigo-200);
+  --msop-accent-hover: var(--msop-color-indigo-150);
+  --msop-accent-active: var(--msop-color-indigo-200);
+  --msop-accent-subtle: var(--msop-color-indigo-alpha-24);
+  --msop-accent-text: var(--msop-color-indigo-150);
+  --msop-text-on-accent: var(--msop-color-hc-canvas);
+}
+
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-theme="high-contrast"][data-accent="teal"] {
+  --msop-accent-primary: var(--msop-color-teal-200);
+  --msop-accent-hover: var(--msop-color-teal-150);
+  --msop-accent-active: var(--msop-color-teal-200);
+  --msop-accent-subtle: var(--msop-color-teal-alpha-24);
+  --msop-accent-text: var(--msop-color-teal-150);
+  --msop-text-on-accent: var(--msop-color-hc-canvas);
+}
+
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-theme="high-contrast"][data-accent="emerald"] {
+  --msop-accent-primary: var(--msop-color-emerald-200);
+  --msop-accent-hover: var(--msop-color-emerald-150);
+  --msop-accent-active: var(--msop-color-emerald-200);
+  --msop-accent-subtle: var(--msop-color-emerald-alpha-24);
+  --msop-accent-text: var(--msop-color-emerald-150);
+  --msop-text-on-accent: var(--msop-color-hc-canvas);
+}
+
+/* Forced Colors Mode Support */
+@media (forced-colors: active) {
+  html:where([data-msop-enabled="true"], [data-msop-popup="true"]) {
+    --msop-surface-canvas: Canvas;
+    --msop-surface-base: Canvas;
+    --msop-surface-elevated-1: Canvas;
+    --msop-surface-elevated-2: Canvas;
+    --msop-surface-elevated-3: Canvas;
+    --msop-text-primary: CanvasText;
+    --msop-text-secondary: CanvasText;
+    --msop-text-muted: GrayText;
+    --msop-border-subtle: ButtonBorder;
+    --msop-border-default: ButtonBorder;
+    --msop-border-strong: Highlight;
+    --msop-accent-primary: Highlight;
+    --msop-accent-hover: Highlight;
+    --msop-accent-text: LinkText;
+    --msop-text-on-accent: HighlightText;
+    --msop-focus-ring: Highlight;
+  }
+}

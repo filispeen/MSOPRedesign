@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Tier 1: Global Design Tokens
+   Palette ramps, typography scale, 4px/8px spacing, radii, elevation, density
+   ========================================================================== */
+
+:root {
+  /* Neutral scale */
+  --msop-color-neutral-0: #ffffff;
+  --msop-color-neutral-50: #f5f7fa;
+  --msop-color-neutral-100: #eff3f8;
+  --msop-color-neutral-150: #e4eaf1;
+  --msop-color-neutral-250: #d0d7e2;
+  --msop-color-neutral-350: #b3bece;
+  --msop-color-neutral-500: #737e8e;
+  --msop-color-neutral-600: #556171;
+  --msop-color-neutral-700: #475262;
+  --msop-color-neutral-850: #18202a;
+  --msop-color-neutral-950: #0b0f14;
+
+  /* Dark surface & off-white neutral ramp */
+  --msop-color-dark-canvas: #121212;
+  --msop-color-dark-surface-1: #1b1d21;
+  --msop-color-dark-surface-2: #23262c;
+  --msop-color-dark-surface-3: #2c3038;
+  --msop-color-dark-border-subtle: rgba(255, 255, 255, 0.12);
+  --msop-color-dark-border-default: #7c8696;
+  --msop-color-dark-border-strong: #9aa4b2;
+  --msop-color-dark-text-primary: #e0e0e0;
+  --msop-color-dark-text-secondary: #aeb6c2;
+  --msop-color-dark-text-muted: #96a0ae;
+
+  /* Muted warm neutral ramp */
+  --msop-color-muted-canvas: #efece6;
+  --msop-color-muted-surface-1: #f7f5f0;
+  --msop-color-muted-surface-2: #e9e4dc;
+  --msop-color-muted-surface-3: #dfd9ce;
+  --msop-color-muted-border-subtle: #d6cfc3;
+  --msop-color-muted-border-default: #7a7368;
+  --msop-color-muted-border-strong: #575148;
+  --msop-color-muted-text-primary: #23211d;
+  --msop-color-muted-text-secondary: #504b43;
+  --msop-color-muted-text-muted: #5b554c;
+
+  /* High-contrast neutral ramp */
+  --msop-color-hc-canvas: #000000;
+  --msop-color-hc-surface-1: #0d0f12;
+  --msop-color-hc-surface-2: #161a20;
+  --msop-color-hc-surface-3: #1f252e;
+  --msop-color-hc-border-default: #94a3b8;
+  --msop-color-hc-border-strong: #ffffff;
+  --msop-color-hc-text-primary: #ffffff;
+  --msop-color-hc-text-secondary: #e2e8f0;
+  --msop-color-hc-text-muted: #cbd5e1;
+
+  /* Scrims */
+  --msop-color-scrim-light: rgba(15, 23, 36, 0.48);
+  --msop-color-scrim-muted: rgba(28, 25, 21, 0.45);
+  --msop-color-scrim-dark: rgba(0, 0, 0, 0.72);
+  --msop-color-scrim-hc: rgba(0, 0, 0, 0.85);
+
+  /* Accent: KNUTD Navy / Sky */
+  --msop-color-knutd-700: #0f3161;
+  --msop-color-knutd-650: #14407d;
+  --msop-color-knutd-600: #1a529e;
+  --msop-color-knutd-500: #2b6bc0;
+  --msop-color-knutd-350: #5d96dc;
+  --msop-color-knutd-300: #72a8ea;
+  --msop-color-knutd-250: #8ab9f0;
+  --msop-color-knutd-200: #80ccff;
+  --msop-color-knutd-150: #9ed8ff;
+  --msop-color-knutd-100: #e5eef9;
+  --msop-color-knutd-950: #0b1320;
+  --msop-color-knutd-alpha-16: rgba(114, 168, 234, 0.16);
+  --msop-color-knutd-alpha-24: rgba(102, 192, 255, 0.24);
+
+  /* Accent: Indigo */
+  --msop-color-indigo-700: #2e2787;
+  --msop-color-indigo-650: #3730a3;
+  --msop-color-indigo-600: #4338ca;
+  --msop-color-indigo-350: #8a88df;
+  --msop-color-indigo-300: #9e9ceb;
+  --msop-color-indigo-250: #b0aef2;
+  --msop-color-indigo-200: #bdbbff;
+  --msop-color-indigo-150: #d0ceff;
+  --msop-color-indigo-100: #eae8fc;
+  --msop-color-indigo-950: #0e0d22;
+  --msop-color-indigo-alpha-16: rgba(158, 156, 235, 0.16);
+  --msop-color-indigo-alpha-24: rgba(189, 187, 255, 0.24);
+
+  /* Accent: Teal */
+  --msop-color-teal-700: #07424a;
+  --msop-color-teal-650: #09555e;
+  --msop-color-teal-600: #095e68;
+  --msop-color-teal-350: #46acb7;
+  --msop-color-teal-300: #5bbec9;
+  --msop-color-teal-250: #76cbd4;
+  --msop-color-teal-200: #6ce5f0;
+  --msop-color-teal-150: #8eebf4;
+  --msop-color-teal-100: #e1f3f5;
+  --msop-color-teal-950: #071a1d;
+  --msop-color-teal-alpha-16: rgba(91, 190, 201, 0.16);
+  --msop-color-teal-alpha-24: rgba(108, 229, 240, 0.24);
+
+  /* Accent: Emerald */
+  --msop-color-emerald-700: #0c422b;
+  --msop-color-emerald-650: #11573a;
+  --msop-color-emerald-600: #136442;
+  --msop-color-emerald-350: #4fb180;
+  --msop-color-emerald-300: #64c494;
+  --msop-color-emerald-250: #7dd0a6;
+  --msop-color-emerald-200: #75eaa8;
+  --msop-color-emerald-150: #94f0bc;
+  --msop-color-emerald-100: #e2f4ec;
+  --msop-color-emerald-950: #081b12;
+  --msop-color-emerald-alpha-16: rgba(100, 196, 148, 0.16);
+  --msop-color-emerald-alpha-24: rgba(117, 234, 168, 0.24);
+
+  /* Semantic Status Ramps */
+  --msop-color-success-700: #145a39;
+  --msop-color-success-400: #48966e;
+  --msop-color-success-300: #77d1a4;
+  --msop-color-success-200: #8bf0bd;
+  --msop-color-success-100: #e5f4ec;
+  --msop-color-success-alpha: rgba(100, 196, 148, 0.14);
+
+  --msop-color-warning-700: #7a4b00;
+  --msop-color-warning-400: #c28d30;
+  --msop-color-warning-300: #ecc06b;
+  --msop-color-warning-200: #ffd97d;
+  --msop-color-warning-100: #fdf3df;
+  --msop-color-warning-alpha: rgba(236, 192, 107, 0.14);
+
+  --msop-color-error-700: #a61d24;
+  --msop-color-error-400: #c9686c;
+  --msop-color-error-300: #f08a8e;
+  --msop-color-error-200: #ffa6a9;
+  --msop-color-error-100: #fce9ea;
+  --msop-color-error-alpha: rgba(240, 138, 142, 0.14);
+
+  --msop-color-info-700: #0c5675;
+  --msop-color-info-400: #5597b3;
+  --msop-color-info-300: #72c4e6;
+  --msop-color-info-200: #8edbff;
+  --msop-color-info-100: #e4f2f8;
+  --msop-color-info-alpha: rgba(114, 196, 230, 0.14);
+
+  /* Typography */
+  --msop-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", Arial, sans-serif;
+  --msop-font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+
+  --msop-font-scale: 1;
+  --msop-font-size-xs: calc(0.75rem * var(--msop-font-scale));
+  --msop-font-size-sm: calc(0.875rem * var(--msop-font-scale));
+  --msop-font-size-base: calc(1rem * var(--msop-font-scale));
+  --msop-font-size-lg: calc(1.125rem * var(--msop-font-scale));
+  --msop-font-size-xl: calc(1.25rem * var(--msop-font-scale));
+  --msop-font-size-2xl: calc(1.5rem * var(--msop-font-scale));
+  --msop-font-size-3xl: calc(1.875rem * var(--msop-font-scale));
+
+  --msop-line-height-tight: 1.2;
+  --msop-line-height-normal: 1.5;
+  --msop-line-height-relaxed: 1.75;
+  --msop-measure-prose: 68ch;
+
+  /* 4px / 8px Spacing Scale */
+  --msop-space-0: 0;
+  --msop-space-2xs: 0.25rem;
+  --msop-space-xs: 0.5rem;
+  --msop-space-sm: 0.75rem;
+  --msop-space-md: 1rem;
+  --msop-space-lg: 1.5rem;
+  --msop-space-xl: 2rem;
+  --msop-space-2xl: 3rem;
+  --msop-space-3xl: 4rem;
+
+  /* Radii & Strokes */
+  --msop-radius-xs: 0.25rem;
+  --msop-radius-sm: 0.375rem;
+  --msop-radius-md: 0.5rem;
+  --msop-radius-lg: 0.75rem;
+  --msop-radius-xl: 1rem;
+  --msop-radius-pill: 9999px;
+  --msop-border-width-thin: 1px;
+  --msop-border-width-thick: 2px;
+  --msop-focus-width: 2px;
+  --msop-focus-offset: 2px;
+
+  /* Elevation Shadows (used in light/muted; dark relies on surface steps) */
+  --msop-shadow-sm: 0 1px 2px rgba(15, 23, 36, 0.06);
+  --msop-shadow-md: 0 4px 12px rgba(15, 23, 36, 0.08);
+  --msop-shadow-lg: 0 12px 28px rgba(15, 23, 36, 0.14);
+
+  /* Motion */
+  --msop-duration-fast: 140ms;
+  --msop-duration-normal: 200ms;
+  --msop-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Default Comfortable Density Tokens */
+  --msop-density-gap: var(--msop-space-md);
+  --msop-density-card-pad: var(--msop-space-lg);
+  --msop-density-cell-y: var(--msop-space-sm);
+  --msop-density-cell-x: var(--msop-space-md);
+  --msop-density-control-min-h: 2.375rem;
+  --msop-density-navbar-h: 3.75rem;
+  --msop-density-section-pad: var(--msop-space-lg);
+}
+
+/* Font Scale Modes */
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-font-scale="100"] {
+  --msop-font-scale: 1;
+}
+
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-font-scale="106"] {
+  --msop-font-scale: 1.0625;
+}
+
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-font-scale="114"] {
+  --msop-font-scale: 1.14;
+}
+
+/* Density Modes */
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-density="compact"] {
+  --msop-density-gap: var(--msop-space-sm);
+  --msop-density-card-pad: var(--msop-space-md);
+  --msop-density-cell-y: var(--msop-space-xs);
+  --msop-density-cell-x: var(--msop-space-sm);
+  --msop-density-control-min-h: 2rem;
+  --msop-density-navbar-h: 3.25rem;
+  --msop-density-section-pad: var(--msop-space-md);
+}
+
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-density="comfortable"] {
+  --msop-density-gap: var(--msop-space-md);
+  --msop-density-card-pad: var(--msop-space-lg);
+  --msop-density-cell-y: var(--msop-space-sm);
+  --msop-density-cell-x: var(--msop-space-md);
+  --msop-density-control-min-h: 2.375rem;
+  --msop-density-navbar-h: 3.75rem;
+  --msop-density-section-pad: var(--msop-space-lg);
+}
+
+html:where([data-msop-enabled="true"], [data-msop-popup="true"])[data-density="spacious"] {
+  --msop-density-gap: var(--msop-space-lg);
+  --msop-density-card-pad: var(--msop-space-xl);
+  --msop-density-cell-y: var(--msop-space-md);
+  --msop-density-cell-x: var(--msop-space-lg);
+  --msop-density-control-min-h: 2.75rem;
+  --msop-density-navbar-h: 4.25rem;
+  --msop-density-section-pad: var(--msop-space-xl);
+}

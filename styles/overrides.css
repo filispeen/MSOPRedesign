@@ -1,0 +1,1039 @@
+/* ==========================================================================
+   Tier 3: Component Tokens & Moodle Classic Overrides
+   Scoped strictly to html[data-msop-enabled="true"].
+   No raw color literals; all values derive from Tier 1 and Tier 2 tokens.
+   ========================================================================== */
+
+html[data-msop-enabled="true"] {
+  /* Component Tokens: {category}-{property}-{variant}-{state} */
+  --msop-page-bg: var(--msop-surface-canvas);
+  --msop-page-text: var(--msop-text-primary);
+
+  --msop-navbar-bg: var(--msop-surface-elevated-1);
+  --msop-navbar-border: var(--msop-border-subtle);
+  --msop-navbar-link-default: var(--msop-text-secondary);
+  --msop-navbar-link-hover: var(--msop-text-primary);
+  --msop-navbar-link-bg-hover: var(--msop-surface-elevated-2);
+
+  --msop-card-bg: var(--msop-surface-elevated-1);
+  --msop-card-bg-nested: var(--msop-surface-elevated-2);
+  --msop-card-bg-hover: var(--msop-surface-elevated-3);
+  --msop-card-border: var(--msop-border-subtle);
+  --msop-card-radius: var(--msop-radius-lg);
+  --msop-card-pad: var(--msop-density-card-pad);
+
+  --msop-sidebar-bg: var(--msop-surface-elevated-1);
+  --msop-sidebar-item-bg-hover: var(--msop-surface-elevated-2);
+  --msop-sidebar-item-bg-active: var(--msop-accent-subtle);
+  --msop-sidebar-item-fg-active: var(--msop-accent-text);
+
+  --msop-button-bg-primary-default: var(--msop-accent-primary);
+  --msop-button-bg-primary-hover: var(--msop-accent-hover);
+  --msop-button-bg-primary-active: var(--msop-accent-active);
+  --msop-button-fg-primary: var(--msop-text-on-accent);
+  --msop-button-bg-secondary-default: var(--msop-surface-elevated-2);
+  --msop-button-bg-secondary-hover: var(--msop-surface-elevated-3);
+  --msop-button-border-secondary: var(--msop-border-default);
+  --msop-button-fg-secondary: var(--msop-text-primary);
+
+  --msop-input-bg-default: var(--msop-surface-base);
+  --msop-input-bg-disabled: var(--msop-surface-elevated-2);
+  --msop-input-border-default: var(--msop-border-default);
+  --msop-input-border-focus: var(--msop-focus-ring);
+  --msop-input-border-error: var(--msop-status-error-border);
+  --msop-input-border-valid: var(--msop-status-success-border);
+  --msop-input-fg-default: var(--msop-text-primary);
+  --msop-input-fg-placeholder: var(--msop-text-muted);
+
+  --msop-table-bg-default: var(--msop-surface-elevated-1);
+  --msop-table-bg-header: var(--msop-surface-elevated-2);
+  --msop-table-bg-stripe: var(--msop-surface-elevated-2);
+  --msop-table-bg-hover: var(--msop-surface-elevated-3);
+  --msop-table-border: var(--msop-border-subtle);
+
+  --msop-modal-bg: var(--msop-surface-elevated-1);
+  --msop-modal-header-bg: var(--msop-surface-elevated-2);
+  --msop-modal-border: var(--msop-border-default);
+  --msop-modal-scrim: var(--msop-surface-scrim);
+
+  --msop-quiz-card-bg: var(--msop-surface-elevated-1);
+  --msop-quiz-info-bg: var(--msop-surface-elevated-2);
+  --msop-quiz-nav-bg-default: var(--msop-surface-elevated-1);
+  --msop-quiz-nav-bg-answered: var(--msop-accent-subtle);
+  --msop-quiz-nav-fg-answered: var(--msop-accent-text);
+
+  --msop-footer-bg: var(--msop-surface-elevated-1);
+  --msop-footer-fg: var(--msop-text-secondary);
+  --msop-footer-border: var(--msop-border-subtle);
+
+  accent-color: var(--msop-accent-primary);
+  scrollbar-color: var(--msop-scrollbar-thumb) var(--msop-scrollbar-track);
+  font-size: var(--msop-font-size-base);
+}
+
+/* Legacy scrollbar fallback only where standard scrollbar-color is unsupported */
+@supports not (scrollbar-color: auto) {
+  html[data-msop-enabled="true"] {
+    scrollbar-width: auto;
+  }
+
+  html[data-msop-enabled="true"]::-webkit-scrollbar {
+    width: var(--msop-space-sm);
+    height: var(--msop-space-sm);
+  }
+
+  html[data-msop-enabled="true"]::-webkit-scrollbar-track {
+    background: var(--msop-scrollbar-track);
+  }
+
+  html[data-msop-enabled="true"]::-webkit-scrollbar-thumb {
+    background: var(--msop-scrollbar-thumb);
+    border-radius: var(--msop-radius-pill);
+  }
+}
+
+/* Selection & Browser UI */
+html[data-msop-enabled="true"] ::selection {
+  background-color: var(--msop-accent-primary);
+  color: var(--msop-text-on-accent);
+}
+
+html[data-msop-enabled="true"] ::placeholder {
+  color: var(--msop-input-fg-placeholder);
+  opacity: 1;
+}
+
+/* Base Document Canvas & Typography */
+html[data-msop-enabled="true"] #page-wrapper {
+  background-color: var(--msop-page-bg);
+  color: var(--msop-page-text);
+}
+
+html[data-msop-enabled="true"] body.msnp-knutd-edu-ua {
+  background-color: var(--msop-page-bg);
+  color: var(--msop-page-text);
+  font-family: var(--msop-font-sans);
+  font-size: var(--msop-font-size-base);
+  line-height: var(--msop-line-height-normal);
+  scrollbar-width: auto;
+}
+
+html[data-msop-enabled="true"] :where(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+  color: var(--msop-text-primary);
+  line-height: var(--msop-line-height-tight);
+  letter-spacing: -0.01em;
+}
+
+html[data-msop-enabled="true"] :where(a:not(.btn, .nav-link, .dropdown-item, .page-link, .list-group-item)) {
+  color: var(--msop-accent-text);
+  text-underline-offset: 0.18em;
+}
+
+html[data-msop-enabled="true"] :where(a:not(.btn, .nav-link, .dropdown-item, .page-link, .list-group-item)):hover {
+  color: var(--msop-accent-hover);
+}
+
+html[data-msop-enabled="true"] .text-muted,
+html[data-msop-enabled="true"] .dimmed_text,
+html[data-msop-enabled="true"] .small.text-muted {
+  color: var(--msop-text-muted) !important;
+}
+
+/* Focus Indicators (:focus-visible with >= 3:1 outline + offset) */
+html[data-msop-enabled="true"] :where(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [tabindex]:not([tabindex="-1"]),
+  [role="button"],
+  .aabtn
+):focus-visible {
+  outline: var(--msop-focus-width) solid var(--msop-focus-ring);
+  outline-offset: var(--msop-focus-offset);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Global Shell: #univer_link, Fixed Navbar, Popovers, User Menu
+   ========================================================================== */
+html[data-msop-enabled="true"] a#univer_link {
+  display: inline-flex;
+  align-items: center;
+  inline-size: fit-content;
+  align-self: flex-start;
+  min-block-size: var(--msop-space-lg);
+  padding: var(--msop-space-2xs) var(--msop-space-sm);
+  margin: var(--msop-space-xs) var(--msop-space-md);
+  background-color: var(--msop-surface-elevated-2);
+  color: var(--msop-accent-text);
+  border: var(--msop-border-width) solid var(--msop-border-subtle);
+  border-radius: var(--msop-radius-pill);
+  font-size: var(--msop-font-size-xs);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+html[data-msop-enabled="true"] a#univer_link:hover {
+  background-color: var(--msop-surface-elevated-3);
+  border-color: var(--msop-border-default);
+}
+
+html[data-msop-enabled="true"] body:not(.pagelayout-login) nav.fixed-top.navbar.navbar-bootswatch {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1030;
+  background-color: var(--msop-navbar-bg);
+  color: var(--msop-text-primary);
+  border-bottom: var(--msop-border-width) solid var(--msop-navbar-border);
+  min-block-size: var(--msop-density-navbar-h);
+  height: auto;
+  padding-block: var(--msop-space-2xs);
+  padding-inline: var(--msop-space-md);
+  box-shadow: var(--msop-elevation-card);
+}
+
+html[data-msop-enabled="true"] body#page-login-index a#univer_link {
+  position: fixed;
+  inset-block-start: var(--msop-space-md);
+  inset-inline-start: var(--msop-space-md);
+  margin: var(--msop-space-0);
+  z-index: 1040;
+}
+
+html[data-msop-enabled="true"] nav.fixed-top.navbar .navbar-brand img.logo,
+html[data-msop-enabled="true"] #loginlogo #logoimage {
+  background-color: var(--msop-logo-plate-bg);
+  padding: var(--msop-logo-plate-pad);
+  border-radius: var(--msop-radius-sm);
+}
+
+html[data-msop-enabled="true"] nav.fixed-top.navbar .nav-link,
+html[data-msop-enabled="true"] nav.fixed-top.navbar .navbar-nav .nav-link {
+  color: var(--msop-navbar-link-default);
+  border-radius: var(--msop-radius-sm);
+  padding: var(--msop-space-xs) var(--msop-space-sm);
+  min-block-size: var(--msop-density-control-min-h);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--msop-space-2xs);
+}
+
+html[data-msop-enabled="true"] nav.fixed-top.navbar .nav-link:hover,
+html[data-msop-enabled="true"] nav.fixed-top.navbar .nav-link:focus-visible {
+  color: var(--msop-navbar-link-hover);
+  background-color: var(--msop-navbar-link-bg-hover);
+}
+
+html[data-msop-enabled="true"] #usernavigation {
+  display: flex;
+  align-items: center;
+  gap: var(--msop-space-xs);
+}
+
+html[data-msop-enabled="true"] #usernavigation .divider {
+  border-color: var(--msop-border-subtle) !important;
+}
+
+html[data-msop-enabled="true"] .popover-region .popover-region-toggle {
+  min-inline-size: var(--msop-density-control-min-h);
+  min-block-size: var(--msop-density-control-min-h);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--msop-radius-sm);
+  color: var(--msop-text-secondary);
+}
+
+html[data-msop-enabled="true"] .popover-region .popover-region-toggle:hover {
+  background-color: var(--msop-surface-elevated-2);
+  color: var(--msop-text-primary);
+}
+
+html[data-msop-enabled="true"] .popover-region .count-container {
+  background-color: var(--msop-accent-primary);
+  color: var(--msop-text-on-accent);
+  border-radius: var(--msop-radius-pill);
+  font-weight: 700;
+}
+
+/* Popover Regions & Dropdown Menus (Figure-Ground separation) */
+html[data-msop-enabled="true"] .popover-region-container,
+html[data-msop-enabled="true"] .dropdown-menu {
+  background-color: var(--msop-modal-bg);
+  color: var(--msop-text-primary);
+  border: var(--msop-border-width) solid var(--msop-modal-border);
+  border-radius: var(--msop-radius-md);
+  box-shadow: var(--msop-elevation-overlay);
+}
+
+html[data-msop-enabled="true"] .popover-region-header-container,
+html[data-msop-enabled="true"] .popover-region-footer-container {
+  background-color: var(--msop-modal-header-bg);
+  border-color: var(--msop-border-subtle);
+  color: var(--msop-text-primary);
+}
+
+html[data-msop-enabled="true"] .dropdown-item {
+  color: var(--msop-text-primary);
+  border-radius: var(--msop-radius-xs);
+  padding: var(--msop-space-xs) var(--msop-space-sm);
+}
+
+html[data-msop-enabled="true"] .dropdown-item:hover,
+html[data-msop-enabled="true"] .dropdown-item:focus-visible {
+  background-color: var(--msop-surface-elevated-2);
+  color: var(--msop-text-primary);
+}
+
+html[data-msop-enabled="true"] .dropdown-divider {
+  border-color: var(--msop-border-subtle);
+}
+
+/* Header Quick Theme Toggle Button */
+html[data-msop-enabled="true"] .msop-header-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--msop-space-2xs);
+  min-inline-size: var(--msop-density-control-min-h);
+  min-block-size: var(--msop-density-control-min-h);
+  padding: var(--msop-space-2xs) var(--msop-space-xs);
+  border: var(--msop-border-width) solid var(--msop-border-subtle);
+  border-radius: var(--msop-radius-md);
+  background-color: var(--msop-surface-elevated-2);
+  color: var(--msop-text-primary);
+  font-family: var(--msop-font-sans);
+  font-size: var(--msop-font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-msop-enabled="true"] .msop-header-toggle:hover {
+  background-color: var(--msop-surface-elevated-3);
+  border-color: var(--msop-border-default);
+}
+
+html[data-msop-enabled="true"] .msop-header-toggle svg {
+  inline-size: var(--msop-space-md);
+  block-size: var(--msop-space-md);
+  flex-shrink: 0;
+}
+
+html[data-msop-enabled="true"] body#page-login-index .msop-header-toggle {
+  position: fixed;
+  inset-block-start: var(--msop-space-md);
+  inset-inline-end: var(--msop-space-md);
+  z-index: 1040;
+}
+
+/* ==========================================================================
+   Main Page Wrapper, Header, Breadcrumbs & Layout Regions
+   ========================================================================== */
+html[data-msop-enabled="true"] #page {
+  background-color: var(--msop-page-bg);
+  color: var(--msop-page-text);
+  padding-inline: var(--msop-space-md);
+  margin-block-start: var(--msop-space-0);
+}
+
+html[data-msop-enabled="true"] body:not(.pagelayout-login) #page {
+  padding-block-start: var(--msop-space-md);
+}
+
+html[data-msop-enabled="true"] #page-header {
+  background-color: var(--msop-card-bg);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-radius: var(--msop-card-radius);
+  padding: var(--msop-density-card-pad);
+  margin-block-end: var(--msop-density-gap);
+  box-shadow: var(--msop-elevation-card);
+}
+
+html[data-msop-enabled="true"] #page-header .page-header-headings h1 {
+  font-size: var(--msop-font-size-2xl);
+  font-weight: 700;
+  margin-block-end: var(--msop-space-2xs);
+}
+
+html[data-msop-enabled="true"] .breadcrumb {
+  background-color: transparent;
+  padding: var(--msop-space-xs) var(--msop-space-0);
+  margin-block: var(--msop-space-0);
+  font-size: var(--msop-font-size-sm);
+}
+
+html[data-msop-enabled="true"] .breadcrumb-item,
+html[data-msop-enabled="true"] .breadcrumb-item::before {
+  color: var(--msop-text-muted);
+}
+
+html[data-msop-enabled="true"] .breadcrumb-item.active {
+  color: var(--msop-text-primary);
+  font-weight: 600;
+}
+
+html[data-msop-enabled="true"] #page-content {
+  margin-inline: var(--msop-space-0);
+}
+
+html[data-msop-enabled="true"] #region-main-box,
+html[data-msop-enabled="true"] #region-main {
+  background-color: transparent;
+  color: var(--msop-text-primary);
+}
+
+html[data-msop-enabled="true"] #region-main > .card,
+html[data-msop-enabled="true"] #region-main > [role="main"] {
+  background-color: var(--msop-card-bg);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-radius: var(--msop-card-radius);
+  padding: var(--msop-card-pad);
+  box-shadow: var(--msop-elevation-card);
+}
+
+/* ==========================================================================
+   Cards, Blocks, Navigation & Settings Sidebars
+   ========================================================================== */
+html[data-msop-enabled="true"] .card,
+html[data-msop-enabled="true"] .block.card {
+  background-color: var(--msop-card-bg);
+  color: var(--msop-text-primary);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-radius: var(--msop-card-radius);
+  box-shadow: var(--msop-elevation-card);
+}
+
+html[data-msop-enabled="true"] .card .card-header {
+  background-color: var(--msop-card-bg-nested);
+  border-bottom: var(--msop-border-width) solid var(--msop-card-border);
+  color: var(--msop-text-primary);
+  padding: var(--msop-space-sm) var(--msop-card-pad);
+}
+
+html[data-msop-enabled="true"] .card .card-body {
+  padding: var(--msop-card-pad);
+}
+
+html[data-msop-enabled="true"] .card .card-title {
+  color: var(--msop-text-primary);
+  font-size: var(--msop-font-size-lg);
+  font-weight: 600;
+}
+
+html[data-msop-enabled="true"] .card .card {
+  background-color: var(--msop-card-bg-nested);
+}
+
+html[data-msop-enabled="true"] .columnleft.blockcolumn .block,
+html[data-msop-enabled="true"] .columnright.blockcolumn .block {
+  background-color: var(--msop-sidebar-bg);
+  margin-block-end: var(--msop-density-gap);
+}
+
+html[data-msop-enabled="true"] .block_tree .tree_item {
+  border-radius: var(--msop-radius-sm);
+  padding-block: var(--msop-space-2xs);
+  padding-inline: var(--msop-space-xs);
+  color: var(--msop-text-secondary);
+}
+
+html[data-msop-enabled="true"] .block_tree .tree_item:hover {
+  background-color: var(--msop-sidebar-item-bg-hover);
+  color: var(--msop-text-primary);
+}
+
+html[data-msop-enabled="true"] .block_tree .tree_item.active_tree_node,
+html[data-msop-enabled="true"] .block_tree .tree_item[aria-current="page"],
+html[data-msop-enabled="true"] .list-group-item.active {
+  background-color: var(--msop-sidebar-item-bg-active);
+  color: var(--msop-sidebar-item-fg-active);
+  border-color: var(--msop-accent-primary);
+  font-weight: 600;
+}
+
+html[data-msop-enabled="true"] .list-group-item {
+  background-color: var(--msop-card-bg);
+  color: var(--msop-text-primary);
+  border-color: var(--msop-card-border);
+}
+
+html[data-msop-enabled="true"] .list-group-item-action:hover {
+  background-color: var(--msop-card-bg-hover);
+  color: var(--msop-text-primary);
+}
+
+/* ==========================================================================
+   Dashboard, Course Cards, Course Sections & Activities
+   ========================================================================== */
+html[data-msop-enabled="true"] .course_category_tree .category > .info,
+html[data-msop-enabled="true"] .coursebox {
+  background-color: var(--msop-card-bg-nested);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-radius: var(--msop-radius-md);
+  padding: var(--msop-space-sm) var(--msop-space-md);
+  margin-block-end: var(--msop-space-sm);
+}
+
+html[data-msop-enabled="true"] .coursebox > .info > .coursename,
+html[data-msop-enabled="true"] .course_category_tree .category > .info > .categoryname {
+  font-size: var(--msop-font-size-lg);
+  font-weight: 600;
+}
+
+html[data-msop-enabled="true"] .dashboard-card,
+html[data-msop-enabled="true"] .card.course-card {
+  background-color: var(--msop-card-bg-nested);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-radius: var(--msop-card-radius);
+  overflow: hidden;
+}
+
+html[data-msop-enabled="true"] .dashboard-card .dashboard-card-footer,
+html[data-msop-enabled="true"] .course-info-container {
+  background-color: transparent;
+  color: var(--msop-text-secondary);
+}
+
+html[data-msop-enabled="true"] .progress {
+  background-color: var(--msop-surface-elevated-3);
+  border-radius: var(--msop-radius-pill);
+}
+
+html[data-msop-enabled="true"] .progress-bar {
+  background-color: var(--msop-accent-primary);
+  color: var(--msop-text-on-accent);
+}
+
+html[data-msop-enabled="true"] .course-content ul.topics.section-list,
+html[data-msop-enabled="true"] .course-content ul.weeks.section-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msop-density-gap);
+  padding-inline-start: var(--msop-space-0);
+}
+
+html[data-msop-enabled="true"] .course-content li.section.course-section {
+  background-color: var(--msop-card-bg-nested);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-radius: var(--msop-card-radius);
+  padding: var(--msop-card-pad);
+  margin-block: var(--msop-space-0);
+}
+
+html[data-msop-enabled="true"] .course-content .course-section-header {
+  padding-block-end: var(--msop-space-sm);
+  border-bottom: var(--msop-border-width) solid var(--msop-card-border);
+  margin-block-end: var(--msop-space-sm);
+}
+
+html[data-msop-enabled="true"] .sectionname > a,
+html[data-msop-enabled="true"] .course-section-header .sectionname > a {
+  color: var(--msop-text-primary);
+}
+
+html[data-msop-enabled="true"] .sectionname > a:hover,
+html[data-msop-enabled="true"] .course-section-header .sectionname > a:hover {
+  color: var(--msop-accent-text);
+}
+
+html[data-msop-enabled="true"] .btn-icon,
+html[data-msop-enabled="true"] .icons-collapse-expand,
+html[data-msop-enabled="true"] .btn-footer-popover,
+html[data-msop-enabled="true"] .btn-footer-popover.bg-secondary {
+  background-color: var(--msop-surface-elevated-2) !important;
+  color: var(--msop-text-primary) !important;
+  border: var(--msop-border-width) solid var(--msop-border-default);
+}
+
+html[data-msop-enabled="true"] .btn-icon:hover,
+html[data-msop-enabled="true"] .icons-collapse-expand:hover,
+html[data-msop-enabled="true"] .btn-footer-popover:hover,
+html[data-msop-enabled="true"] .btn-footer-popover.bg-secondary:hover {
+  background-color: var(--msop-surface-elevated-3) !important;
+  border-color: var(--msop-border-strong);
+}
+
+html[data-msop-enabled="true"] .activity-item {
+  background-color: var(--msop-card-bg);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-radius: var(--msop-radius-md);
+  padding: var(--msop-space-sm) var(--msop-space-md);
+  margin-block-end: var(--msop-space-xs);
+}
+
+html[data-msop-enabled="true"] .activity-item:hover {
+  background-color: var(--msop-card-bg-hover);
+  border-color: var(--msop-border-default);
+}
+
+html[data-msop-enabled="true"] .activity-item .activity-description,
+html[data-msop-enabled="true"] .course-content .summary {
+  max-inline-size: var(--msop-measure-prose);
+  line-height: var(--msop-line-height-relaxed);
+}
+
+/* ==========================================================================
+   Tables, Grades, Assignments & Calendar (with sticky header geometry)
+   ========================================================================== */
+html[data-msop-enabled="true"] .table-responsive {
+  background-color: var(--msop-table-bg-default);
+  border: var(--msop-border-width) solid var(--msop-table-border);
+  border-radius: var(--msop-radius-md);
+  overflow: auto;
+}
+
+html[data-msop-enabled="true"] table:is(.generaltable, .user-grade, .calendartable, .quizreviewsummary, .table) {
+  color: var(--msop-text-primary);
+  background-color: var(--msop-table-bg-default);
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-block-end: var(--msop-space-0);
+}
+
+html[data-msop-enabled="true"] table:is(.generaltable, .user-grade, .calendartable, .quizreviewsummary, .table) thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--msop-table-bg-header);
+  color: var(--msop-text-primary);
+  border-bottom: var(--msop-border-width) solid var(--msop-border-default);
+  font-weight: 600;
+}
+
+html[data-msop-enabled="true"] table:is(.generaltable, .user-grade, .calendartable, .quizreviewsummary, .table) :is(th, td) {
+  padding: var(--msop-density-cell-y) var(--msop-density-cell-x);
+  border-color: var(--msop-table-border);
+  vertical-align: middle;
+}
+
+html[data-msop-enabled="true"] .user-report-container,
+html[data-msop-enabled="true"] .grade-report-user .user-report-container {
+  background-color: var(--msop-card-bg);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-radius: var(--msop-radius-md);
+}
+
+html[data-msop-enabled="true"] table.quizreviewsummary th.cell,
+html[data-msop-enabled="true"] table.user-grade :is(thead th, tr.category th, th.category, .baggt, .baggb) {
+  background-color: var(--msop-table-bg-header);
+  color: var(--msop-text-primary);
+  border-color: var(--msop-table-border);
+}
+
+html[data-msop-enabled="true"] table.quizreviewsummary td.cell,
+html[data-msop-enabled="true"] table.user-grade :is(tbody tr, tbody th, tbody td, tfoot th, tfoot td, td.item, th.column-itemname, th.column-itemname:not(.header, .category, .baggt, .baggb)) {
+  background-color: var(--msop-table-bg-default);
+  color: var(--msop-text-primary);
+  border-color: var(--msop-table-border);
+}
+
+html[data-msop-enabled="true"] table.user-grade tbody tr:hover > * {
+  background-color: var(--msop-table-bg-hover);
+  color: var(--msop-text-primary);
+}
+
+html[data-msop-enabled="true"] table.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: var(--msop-table-bg-stripe);
+  color: var(--msop-text-primary);
+  --bs-table-accent-bg: var(--msop-table-bg-stripe);
+}
+
+html[data-msop-enabled="true"] table.table-hover > tbody > tr:hover > * {
+  background-color: var(--msop-table-bg-hover);
+  color: var(--msop-text-primary);
+}
+
+/* Assignment Status Indicators */
+html[data-msop-enabled="true"] .submissionstatustable .submissiongraded,
+html[data-msop-enabled="true"] .submissionstatustable .submissionstatussubmitted {
+  background-color: var(--msop-status-success-bg);
+  color: var(--msop-status-success-fg);
+  font-weight: 600;
+}
+
+html[data-msop-enabled="true"] .submissionstatustable .submissionnotgraded {
+  background-color: var(--msop-status-info-bg);
+  color: var(--msop-status-info-fg);
+}
+
+html[data-msop-enabled="true"] .submissionstatustable .timeremaining.overdue {
+  background-color: var(--msop-status-error-bg);
+  color: var(--msop-status-error-fg);
+  font-weight: 600;
+}
+
+/* Calendar Events */
+html[data-msop-enabled="true"] .calendar_event_course,
+html[data-msop-enabled="true"] .calendar_event_user,
+html[data-msop-enabled="true"] .calendar_event_site,
+html[data-msop-enabled="true"] .calendar_event_group,
+html[data-msop-enabled="true"] .calendar_event_category {
+  background-color: var(--msop-accent-subtle);
+  color: var(--msop-accent-text);
+  border: var(--msop-border-width) solid var(--msop-border-subtle);
+  border-radius: var(--msop-radius-xs);
+}
+
+/* ==========================================================================
+   Quizzes (.que, .qnbutton, #quiz-timer-wrapper fallback)
+   ========================================================================== */
+html[data-msop-enabled="true"] .que {
+  background-color: var(--msop-quiz-card-bg);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-radius: var(--msop-card-radius);
+  padding: var(--msop-card-pad);
+  margin-block-end: var(--msop-density-gap);
+}
+
+html[data-msop-enabled="true"] .que .info {
+  background-color: var(--msop-quiz-info-bg);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-radius: var(--msop-radius-md);
+  color: var(--msop-text-primary);
+  padding: var(--msop-space-sm);
+}
+
+html[data-msop-enabled="true"] .que .formulation {
+  background-color: var(--msop-card-bg-nested);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-radius: var(--msop-radius-md);
+  color: var(--msop-text-primary);
+  padding: var(--msop-card-pad);
+}
+
+html[data-msop-enabled="true"] .que .outcome,
+html[data-msop-enabled="true"] .que .comment {
+  background-color: var(--msop-status-info-bg);
+  border: var(--msop-border-width) solid var(--msop-status-info-border);
+  border-radius: var(--msop-radius-md);
+  color: var(--msop-status-info-fg);
+  padding: var(--msop-space-sm) var(--msop-space-md);
+}
+
+html[data-msop-enabled="true"] .que.correct .outcome {
+  background-color: var(--msop-status-success-bg);
+  border-color: var(--msop-status-success-border);
+  color: var(--msop-status-success-fg);
+}
+
+html[data-msop-enabled="true"] .que.incorrect .outcome {
+  background-color: var(--msop-status-error-bg);
+  border-color: var(--msop-status-error-border);
+  color: var(--msop-status-error-fg);
+}
+
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qnbutton,
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qnbutton.btn,
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qnbutton:is(.notyetanswered, .requiresgrading, .invalidanswer, .blocked, .free, .thispage) {
+  background-color: var(--msop-quiz-nav-bg-default);
+  --bs-btn-bg: var(--msop-quiz-nav-bg-default);
+  --bs-btn-color: var(--msop-text-primary);
+  color: var(--msop-text-primary);
+  border: var(--msop-border-width) solid var(--msop-border-default);
+  border-radius: var(--msop-radius-sm);
+}
+
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qnbutton .trafficlight {
+  background-color: var(--msop-surface-elevated-2);
+}
+
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qnbutton .thispageholder {
+  border-color: var(--msop-accent-primary);
+}
+
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qnbutton:is(.answersaved, .complete),
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qnbutton:is(.answersaved, .complete) .trafficlight {
+  background-color: var(--msop-quiz-nav-bg-answered);
+  --bs-btn-bg: var(--msop-quiz-nav-bg-answered);
+  --bs-btn-color: var(--msop-quiz-nav-fg-answered);
+  color: var(--msop-quiz-nav-fg-answered);
+  border-color: var(--msop-accent-primary);
+}
+
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qnbutton.correct,
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qnbutton.correct .trafficlight {
+  background-color: var(--msop-status-success-bg);
+  --bs-btn-bg: var(--msop-status-success-bg);
+  --bs-btn-color: var(--msop-status-success-fg);
+  color: var(--msop-status-success-fg);
+  border-color: var(--msop-status-success-border);
+}
+
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qnbutton.partiallycorrect,
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qnbutton.partiallycorrect .trafficlight {
+  background-color: var(--msop-status-warning-bg);
+  --bs-btn-bg: var(--msop-status-warning-bg);
+  --bs-btn-color: var(--msop-status-warning-fg);
+  color: var(--msop-status-warning-fg);
+  border-color: var(--msop-status-warning-border);
+}
+
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qnbutton:is(.incorrect, .notanswered),
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qnbutton:is(.incorrect, .notanswered) .trafficlight {
+  background-color: var(--msop-status-error-bg);
+  --bs-btn-bg: var(--msop-status-error-bg);
+  --bs-btn-color: var(--msop-status-error-fg);
+  color: var(--msop-status-error-fg);
+  border-color: var(--msop-status-error-border);
+}
+
+html[data-msop-enabled="true"] #quiz-timer-wrapper {
+  background-color: var(--msop-surface-elevated-2);
+  color: var(--msop-text-primary);
+  border: var(--msop-border-width) solid var(--msop-border-default);
+  border-radius: var(--msop-radius-md);
+}
+
+/* ==========================================================================
+   Buttons, Forms, File Manager, Editors & Alerts
+   ========================================================================== */
+html[data-msop-enabled="true"] .btn {
+  border-radius: var(--msop-radius-md);
+  min-block-size: var(--msop-density-control-min-h);
+  font-weight: 600;
+  line-height: var(--msop-line-height-tight);
+}
+
+html[data-msop-enabled="true"] .btn-primary {
+  background-color: var(--msop-button-bg-primary-default);
+  border-color: var(--msop-button-bg-primary-default);
+  color: var(--msop-button-fg-primary);
+}
+
+html[data-msop-enabled="true"] .btn-primary:hover:not(:disabled) {
+  background-color: var(--msop-button-bg-primary-hover);
+  border-color: var(--msop-button-bg-primary-hover);
+  color: var(--msop-button-fg-primary);
+}
+
+html[data-msop-enabled="true"] .btn-primary:active:not(:disabled) {
+  background-color: var(--msop-button-bg-primary-active);
+  border-color: var(--msop-button-bg-primary-active);
+  color: var(--msop-button-fg-primary);
+}
+
+html[data-msop-enabled="true"] .btn-secondary,
+html[data-msop-enabled="true"] .btn-outline-secondary,
+html[data-msop-enabled="true"] .btn-light,
+html[data-msop-enabled="true"] .select-menu .btn.dropdown-toggle,
+html[data-msop-enabled="true"] .tertiary-navigation .btn.dropdown-toggle,
+html[data-msop-enabled="true"] :is(button, input[type="submit"], input[type="button"]):not(.btn-primary, .btn-link, .btn-danger, .btn-success, .btn-warning, .btn-info, .qnbutton, .msop-header-toggle, .btn-close) {
+  background-color: var(--msop-button-bg-secondary-default);
+  border-color: var(--msop-button-border-secondary);
+  color: var(--msop-button-fg-secondary);
+}
+
+html[data-msop-enabled="true"] .btn-secondary:hover:not(:disabled),
+html[data-msop-enabled="true"] .btn-outline-secondary:hover:not(:disabled),
+html[data-msop-enabled="true"] .btn-light:hover:not(:disabled),
+html[data-msop-enabled="true"] .select-menu .btn.dropdown-toggle:hover:not(:disabled),
+html[data-msop-enabled="true"] .tertiary-navigation .btn.dropdown-toggle:hover:not(:disabled),
+html[data-msop-enabled="true"] :is(button, input[type="submit"], input[type="button"]):not(.btn-primary, .btn-link, .btn-danger, .btn-success, .btn-warning, .btn-info, .qnbutton, .msop-header-toggle, .btn-close):hover:not(:disabled) {
+  background-color: var(--msop-button-bg-secondary-hover);
+  border-color: var(--msop-border-strong);
+  color: var(--msop-button-fg-secondary);
+}
+
+html[data-msop-enabled="true"] .btn-link {
+  color: var(--msop-accent-text);
+}
+
+html[data-msop-enabled="true"] :is(.form-control, .form-select, .login-form .form-control, input[type="text"], input[type="password"], input[type="email"], input[type="search"], input[type="url"], textarea, select) {
+  background-color: var(--msop-input-bg-default);
+  color: var(--msop-input-fg-default);
+  border: var(--msop-border-width) solid var(--msop-input-border-default);
+  border-radius: var(--msop-radius-md);
+  font-size: max(1rem, var(--msop-font-size-base));
+}
+
+html[data-msop-enabled="true"] :is(.form-select, select.singleselect, select.custom-select) {
+  appearance: auto;
+  background-image: none;
+  padding-inline-end: var(--msop-space-md);
+}
+
+html[data-msop-enabled="true"] .login-form .form-control:is(:hover, :focus) {
+  background-color: var(--msop-input-bg-default);
+  color: var(--msop-input-fg-default);
+}
+
+html[data-msop-enabled="true"] textarea {
+  resize: vertical;
+}
+
+html[data-msop-enabled="true"] :where(.form-control, .form-select, input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select):focus-visible {
+  border-color: var(--msop-input-border-focus);
+}
+
+html[data-msop-enabled="true"] input:not([type="range"], [type="checkbox"], [type="radio"]):user-invalid,
+html[data-msop-enabled="true"] textarea:user-invalid,
+html[data-msop-enabled="true"] select:user-invalid {
+  border-color: var(--msop-input-border-error);
+}
+
+html[data-msop-enabled="true"] input:not([type="range"], [type="checkbox"], [type="radio"]):user-valid,
+html[data-msop-enabled="true"] textarea:user-valid,
+html[data-msop-enabled="true"] select:user-valid {
+  border-color: var(--msop-input-border-valid);
+}
+
+html[data-msop-enabled="true"] :where(.form-control, input, textarea, select):disabled {
+  background-color: var(--msop-input-bg-disabled);
+  color: var(--msop-text-muted);
+}
+
+html[data-msop-enabled="true"] input[type="file"]::file-selector-button {
+  background-color: var(--msop-button-bg-secondary-default);
+  color: var(--msop-button-fg-secondary);
+  border: var(--msop-border-width) solid var(--msop-button-border-secondary);
+  border-radius: var(--msop-radius-sm);
+  padding: var(--msop-space-2xs) var(--msop-space-sm);
+  cursor: pointer;
+}
+
+/* Moodle Forms, Filemanager & Editors (non-destructive chrome styling) */
+html[data-msop-enabled="true"] form.mform .fcontainer,
+html[data-msop-enabled="true"] .filemanager .fp-content,
+html[data-msop-enabled="true"] .filemanager .fp-navbar {
+  background-color: var(--msop-card-bg-nested);
+  border-color: var(--msop-card-border);
+  color: var(--msop-text-primary);
+  border-radius: var(--msop-radius-md);
+}
+
+html[data-msop-enabled="true"] .tox.tox-tinymce,
+html[data-msop-enabled="true"] .editor_atto_wrap {
+  border-color: var(--msop-border-default);
+  border-radius: var(--msop-radius-md);
+}
+
+html[data-msop-enabled="true"] .tox .tox-toolbar,
+html[data-msop-enabled="true"] .tox .tox-toolbar__primary,
+html[data-msop-enabled="true"] .tox .tox-menubar,
+html[data-msop-enabled="true"] .editor_atto_toolbar {
+  background-color: var(--msop-surface-elevated-2);
+  border-color: var(--msop-border-subtle);
+  color: var(--msop-text-primary);
+}
+
+/* Alerts & Badges */
+html[data-msop-enabled="true"] .alert {
+  border-width: var(--msop-border-width);
+  border-radius: var(--msop-radius-md);
+}
+
+html[data-msop-enabled="true"] .alert-primary,
+html[data-msop-enabled="true"] .alert-info {
+  background-color: var(--msop-status-info-bg);
+  border-color: var(--msop-status-info-border);
+  color: var(--msop-status-info-fg);
+}
+
+html[data-msop-enabled="true"] .alert-success {
+  background-color: var(--msop-status-success-bg);
+  border-color: var(--msop-status-success-border);
+  color: var(--msop-status-success-fg);
+}
+
+html[data-msop-enabled="true"] .alert-warning {
+  background-color: var(--msop-status-warning-bg);
+  border-color: var(--msop-status-warning-border);
+  color: var(--msop-status-warning-fg);
+}
+
+html[data-msop-enabled="true"] .alert-danger {
+  background-color: var(--msop-status-error-bg);
+  border-color: var(--msop-status-error-border);
+  color: var(--msop-status-error-fg);
+}
+
+/* ==========================================================================
+   Messages Drawer, Modals, YUI Dialogs & Login Page
+   ========================================================================== */
+html[data-msop-enabled="true"] [data-region="right-hand-drawer"].drawer,
+html[data-msop-enabled="true"] [data-region="right-hand-drawer"].drawer.bg-white,
+html[data-msop-enabled="true"] .message-app {
+  background-color: var(--msop-modal-bg) !important;
+  color: var(--msop-text-primary);
+  border-color: var(--msop-modal-border);
+}
+
+html[data-msop-enabled="true"] .modal-backdrop,
+html[data-msop-enabled="true"] .moodle-dialogue-lightbox {
+  background-color: var(--msop-modal-scrim);
+}
+
+html[data-msop-enabled="true"] .modal-content,
+html[data-msop-enabled="true"] .moodle-dialogue-base .moodle-dialogue-wrap {
+  background-color: var(--msop-modal-bg);
+  color: var(--msop-text-primary);
+  border: var(--msop-border-width) solid var(--msop-modal-border);
+  border-radius: var(--msop-radius-lg);
+  box-shadow: var(--msop-elevation-overlay);
+  overscroll-behavior: contain;
+}
+
+html[data-msop-enabled="true"] .modal-header,
+html[data-msop-enabled="true"] .modal-footer,
+html[data-msop-enabled="true"] .moodle-dialogue-base .moodle-dialogue-hd {
+  background-color: var(--msop-modal-header-bg);
+  border-color: var(--msop-border-subtle);
+  color: var(--msop-text-primary);
+}
+
+/* Login Page */
+html[data-msop-enabled="true"] body#page-login-index .login-layout-right {
+  background-color: var(--msop-page-bg);
+  color: var(--msop-text-primary);
+}
+
+html[data-msop-enabled="true"] body#page-login-index .login-container {
+  background-color: var(--msop-card-bg);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-radius: var(--msop-radius-xl);
+  padding: var(--msop-space-xl);
+  box-shadow: var(--msop-elevation-overlay);
+}
+
+/* Footer */
+html[data-msop-enabled="true"] #page-footer,
+html[data-msop-enabled="true"] #page-footer.footer-dark,
+html[data-msop-enabled="true"] #page-footer.footer-popover {
+  background-color: var(--msop-footer-bg) !important;
+  color: var(--msop-footer-fg) !important;
+  border-top: var(--msop-border-width) solid var(--msop-footer-border);
+}
+
+html[data-msop-enabled="true"] #page-footer a {
+  color: var(--msop-accent-text);
+}
+
+html[data-msop-enabled="true"] #page-footer .footer-content-popover {
+  background-color: var(--msop-modal-bg);
+  color: var(--msop-text-primary);
+  border: var(--msop-border-width) solid var(--msop-modal-border);
+}
+
+/* Dark-mode Image Comfort (gentle dim on content photos, skip icons & logos) */
+html[data-msop-enabled="true"] :where(#region-main, .course-content, .forumpost) img:not(.icon, .userpicture, .logo, #logoimage) {
+  filter: var(--msop-media-filter);
+  border-radius: var(--msop-radius-sm);
+}
+
+/* Motion Opt-in & Coarse Pointer Targets */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-msop-enabled="true"] :where(.btn, .nav-link, .dropdown-item, .activity-item, .msop-header-toggle, .block_tree .tree_item) {
+    transition: background-color var(--msop-duration-fast) var(--msop-ease-standard),
+                border-color var(--msop-duration-fast) var(--msop-ease-standard),
+                color var(--msop-duration-fast) var(--msop-ease-standard);
+  }
+}
+
+@media (pointer: coarse) {
+  html[data-msop-enabled="true"] :where(.btn, .msop-header-toggle, .popover-region .popover-region-toggle, nav.fixed-top.navbar .nav-link) {
+    min-block-size: 2.75rem;
+  }
+}

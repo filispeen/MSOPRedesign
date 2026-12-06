@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "МСОП КНУТД: Редизайн",
+  "version": "1.0.0",
+  "description": "Оновлене оформлення платформи МСОП КНУТД із п'ятьма темами, режимами щільності та вибором акценту.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "МСОП КНУТД: Редизайн",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://msnp.knutd.edu.ua/*"
+      ],
+      "js": [
+        "scripts/early-theme.js"
+      ],
+      "css": [
+        "styles/tokens.css",
+        "styles/themes.css",
+        "styles/overrides.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://msnp.knutd.edu.ua/*"
+      ],
+      "js": [
+        "scripts/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "msop-redesign@knutd.local",
+      "strict_min_version": "121.0"
+    }
+  }
+}

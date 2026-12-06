@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html
+  lang="uk"
+  data-msop-popup="true"
+  data-theme="auto"
+  data-resolved-theme="light"
+  data-density="comfortable"
+  data-accent="knutd"
+  data-font-scale="100"
+>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>МСОП КНУТД: налаштування</title>
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/themes.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="popup-header">
+      <div class="popup-title-group">
+        <h1 class="popup-title">МСОП КНУТД</h1>
+        <p class="popup-subtitle">Налаштування вигляду платформи</p>
+      </div>
+      <label class="master-switch" for="msop-enabled">
+        <span class="master-switch__text">Редизайн</span>
+        <input id="msop-enabled" class="master-switch__input" type="checkbox" switch checked>
+      </label>
+    </header>
+
+    <form id="msop-form" class="popup-form">
+      <fieldset class="option-group">
+        <legend class="option-group__legend">Тема оформлення</legend>
+        <div class="option-grid option-grid--themes">
+          <label class="option-card">
+            <input type="radio" name="theme" value="auto">
+            <span class="option-card__label" id="msop-auto-label">Авто (світла)</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="theme" value="light">
+            <span class="option-card__label">Світла</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="theme" value="dark">
+            <span class="option-card__label">Темна</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="theme" value="muted">
+            <span class="option-card__label">Приглушена</span>
+          </label>
+          <label class="option-card option-card--wide">
+            <input type="radio" name="theme" value="high-contrast">
+            <span class="option-card__label">Висококонтрастна</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="option-group">
+        <legend class="option-group__legend">Щільність інтерфейсу</legend>
+        <div class="option-grid option-grid--three">
+          <label class="option-card">
+            <input type="radio" name="density" value="compact">
+            <span class="option-card__label">Компактна</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="density" value="comfortable">
+            <span class="option-card__label">Зручна</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="density" value="spacious">
+            <span class="option-card__label">Простора</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="option-group">
+        <legend class="option-group__legend">Розмір шрифту</legend>
+        <div class="option-grid option-grid--three">
+          <label class="option-card">
+            <input type="radio" name="fontScale" value="100">
+            <span class="option-card__label">100%</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="fontScale" value="106">
+            <span class="option-card__label">106%</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="fontScale" value="114">
+            <span class="option-card__label">114%</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="option-group">
+        <legend class="option-group__legend">Акцентний колір</legend>
+        <div class="option-grid option-grid--two">
+          <label class="option-card option-card--accent">
+            <input type="radio" name="accent" value="knutd">
+            <span class="swatch swatch--knutd" aria-hidden="true"></span>
+            <span class="option-card__label">КНУТД</span>
+          </label>
+          <label class="option-card option-card--accent">
+            <input type="radio" name="accent" value="indigo">
+            <span class="swatch swatch--indigo" aria-hidden="true"></span>
+            <span class="option-card__label">Індиго</span>
+          </label>
+          <label class="option-card option-card--accent">
+            <input type="radio" name="accent" value="teal">
+            <span class="swatch swatch--teal" aria-hidden="true"></span>
+            <span class="option-card__label">Бірюзовий</span>
+          </label>
+          <label class="option-card option-card--accent">
+            <input type="radio" name="accent" value="emerald">
+            <span class="swatch swatch--emerald" aria-hidden="true"></span>
+            <span class="option-card__label">Смарагдовий</span>
+          </label>
+        </div>
+      </fieldset>
+    </form>
+
+    <footer class="popup-footer">
+      <button type="button" id="msop-reset" class="reset-btn">Скинути налаштування</button>
+      <p id="msop-status" class="status-text" role="status" aria-live="polite">Готово</p>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
