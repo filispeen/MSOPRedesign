@@ -203,6 +203,12 @@
   --msop-density-control-min-h: 2.375rem;
   --msop-density-navbar-h: 3.75rem;
   --msop-density-section-pad: var(--msop-space-lg);
+
+  /* Layout Container Tokens */
+  --msop-shell-max-w: 84rem;
+  --msop-reading-max-w: 60rem;
+  --msop-palette-max-w: 36rem;
+  --msop-sidebar-w: 19rem;
 }
 
 /* Font Scale Modes */

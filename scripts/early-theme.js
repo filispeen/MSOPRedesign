@@ -7,7 +7,9 @@
     theme: "auto",
     density: "comfortable",
     accent: "knutd",
-    fontScale: "100"
+    fontScale: "100",
+    sidebarCollapsed: false,
+    pinnedCourses: []
   };
 
   const VALID_THEMES = new Set(["auto", "light", "dark", "muted", "high-contrast"]);
@@ -19,6 +21,34 @@
     ? window.matchMedia("(prefers-color-scheme: dark)")
     : null;
 
+  function sanitizePinnedCourses(rawList) {
+    if (!Array.isArray(rawList)) {
+      return [];
+    }
+    const clean = [];
+    const seen = new Set();
+    for (const item of rawList) {
+      if (!item || typeof item !== "object") {
+        continue;
+      }
+      const id = String(item.id || "").trim();
+      const title = String(item.title || "").trim();
+      const url = String(item.url || "").trim();
+      if (!id || !title || !url || seen.has(id)) {
+        continue;
+      }
+      if (!url.startsWith("https://msnp.knutd.edu.ua/") && !url.startsWith("/")) {
+        continue;
+      }
+      seen.add(id);
+      clean.push({ id, title: title.slice(0, 140), url });
+      if (clean.length >= 12) {
+        break;
+      }
+    }
+    return clean;
+  }
+
   function sanitizeSettings(raw) {
     const src = raw && typeof raw === "object" ? raw : {};
     return {
@@ -26,7 +56,9 @@
       theme: VALID_THEMES.has(src.theme) ? src.theme : DEFAULTS.theme,
       density: VALID_DENSITIES.has(src.density) ? src.density : DEFAULTS.density,
       accent: VALID_ACCENTS.has(src.accent) ? src.accent : DEFAULTS.accent,
-      fontScale: VALID_FONT_SCALES.has(String(src.fontScale)) ? String(src.fontScale) : DEFAULTS.fontScale
+      fontScale: VALID_FONT_SCALES.has(String(src.fontScale)) ? String(src.fontScale) : DEFAULTS.fontScale,
+      sidebarCollapsed: typeof src.sidebarCollapsed === "boolean" ? src.sidebarCollapsed : DEFAULTS.sidebarCollapsed,
+      pinnedCourses: sanitizePinnedCourses(src.pinnedCourses)
     };
   }
 
@@ -79,6 +111,7 @@
       root.removeAttribute("data-density");
       root.removeAttribute("data-accent");
       root.removeAttribute("data-font-scale");
+      root.removeAttribute("data-sidebar");
       syncColorSchemeMeta(settings);
       return settings;
     }
@@ -89,6 +122,7 @@
     root.setAttribute("data-density", settings.density);
     root.setAttribute("data-accent", settings.accent);
     root.setAttribute("data-font-scale", settings.fontScale);
+    root.setAttribute("data-sidebar", settings.sidebarCollapsed ? "collapsed" : "expanded");
     syncColorSchemeMeta(settings);
     return settings;
   }
@@ -114,10 +148,9 @@
   }
 
   function getExtensionStorage() {
-    const api = typeof globalThis.browser !== "undefined" && globalThis.browser.storage
+    return typeof globalThis.browser !== "undefined" && globalThis.browser.storage
       ? globalThis.browser.storage
       : (typeof globalThis.chrome !== "undefined" && globalThis.chrome.storage ? globalThis.chrome.storage : null);
-    return api;
   }
 
   function readArea(area, key) {

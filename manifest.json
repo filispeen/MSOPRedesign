@@ -31,7 +31,8 @@
       "css": [
         "styles/tokens.css",
         "styles/themes.css",
-        "styles/overrides.css"
+        "styles/overrides.css",
+        "styles/pages.css"
       ],
       "run_at": "document_start"
     },

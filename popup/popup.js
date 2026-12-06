@@ -7,8 +7,12 @@
     theme: "auto",
     density: "comfortable",
     accent: "knutd",
-    fontScale: "100"
+    fontScale: "100",
+    sidebarCollapsed: false,
+    pinnedCourses: []
   };
+
+  let preservedSettings = { ...DEFAULTS };
 
   const VALID_THEMES = new Set(["auto", "light", "dark", "muted", "high-contrast"]);
   const VALID_DENSITIES = new Set(["compact", "comfortable", "spacious"]);
@@ -37,7 +41,9 @@
       theme: VALID_THEMES.has(src.theme) ? src.theme : DEFAULTS.theme,
       density: VALID_DENSITIES.has(src.density) ? src.density : DEFAULTS.density,
       accent: VALID_ACCENTS.has(src.accent) ? src.accent : DEFAULTS.accent,
-      fontScale: VALID_FONT_SCALES.has(String(src.fontScale)) ? String(src.fontScale) : DEFAULTS.fontScale
+      fontScale: VALID_FONT_SCALES.has(String(src.fontScale)) ? String(src.fontScale) : DEFAULTS.fontScale,
+      sidebarCollapsed: typeof src.sidebarCollapsed === "boolean" ? src.sidebarCollapsed : DEFAULTS.sidebarCollapsed,
+      pinnedCourses: Array.isArray(src.pinnedCourses) ? src.pinnedCourses : DEFAULTS.pinnedCourses
     };
   }
 
@@ -191,6 +197,7 @@
     };
 
     return sanitizeSettings({
+      ...preservedSettings,
       enabled: enabledInput.checked,
       theme: readChecked("theme", DEFAULTS.theme),
       density: readChecked("density", DEFAULTS.density),
@@ -205,6 +212,7 @@
 
   async function handleUpdate(message) {
     const next = collectFormValues();
+    preservedSettings = next;
     syncFormValues(next);
     await saveSettings(next);
     announce(message);
@@ -212,6 +220,7 @@
 
   async function init() {
     const initial = await loadSettings();
+    preservedSettings = initial;
     syncFormValues(initial);
     announce(initial.enabled ? "Оформлення активне" : "Оформлення вимкнено");
 
@@ -224,7 +233,12 @@
     });
 
     resetBtn.addEventListener("click", async () => {
-      const reset = { ...DEFAULTS };
+      const reset = {
+        ...DEFAULTS,
+        sidebarCollapsed: preservedSettings.sidebarCollapsed,
+        pinnedCourses: preservedSettings.pinnedCourses
+      };
+      preservedSettings = reset;
       syncFormValues(reset);
       await saveSettings(reset);
       announce("Налаштування скинуто");

@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Screen-Specific Redesigns & Ergonomic Layouts
+   Scoped to html[data-msop-enabled="true"]. Zero raw color literals.
+   ========================================================================== */
+
+/* Container & Typography Ergonomics */
+html[data-msop-enabled="true"] body:not(.pagelayout-login) #page {
+  max-inline-size: var(--msop-shell-max-w);
+  margin-inline: auto;
+}
+
+html[data-msop-enabled="true"] :where(
+  #page-header .page-header-headings h1,
+  .course-section-header .sectionname,
+  table thead th
+) {
+  text-wrap: balance;
+}
+
+html[data-msop-enabled="true"] :where(
+  .course-content .summary,
+  .activity-item .activity-description,
+  .forumpost .post-content-container,
+  .que .qtext
+) {
+  max-inline-size: var(--msop-measure-prose);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  line-height: var(--msop-line-height-relaxed);
+}
+
+/* ==========================================================================
+   Screen 1: Dashboard & My Courses
+   ========================================================================== */
+html[data-msop-enabled="true"] .msop-quick-courses {
+  background-color: var(--msop-card-bg);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-radius: var(--msop-card-radius);
+  padding: var(--msop-card-pad);
+  margin-block-end: var(--msop-density-gap);
+  box-shadow: var(--msop-elevation-card);
+}
+
+html[data-msop-enabled="true"] .msop-quick-courses__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--msop-space-sm);
+  margin-block-end: var(--msop-space-sm);
+}
+
+html[data-msop-enabled="true"] .msop-quick-courses__title {
+  margin: var(--msop-space-0);
+  font-size: var(--msop-font-size-lg);
+  font-weight: 700;
+  color: var(--msop-text-primary);
+}
+
+html[data-msop-enabled="true"] .msop-quick-courses__all {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--msop-space-xs);
+  min-block-size: 2rem;
+  padding: var(--msop-space-2xs) var(--msop-space-sm);
+  border: var(--msop-border-width) solid var(--msop-border-subtle);
+  border-radius: var(--msop-radius-md);
+  background-color: var(--msop-surface-elevated-2);
+  color: var(--msop-text-primary);
+  font-size: var(--msop-font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-msop-enabled="true"] .msop-quick-courses__all:hover {
+  background-color: var(--msop-surface-elevated-3);
+  border-color: var(--msop-border-default);
+}
+
+html[data-msop-enabled="true"] .msop-quick-courses__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--msop-space-sm);
+}
+
+html[data-msop-enabled="true"] .msop-quick-course {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--msop-space-xs);
+  padding: var(--msop-space-sm);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-inline-start: 3px solid var(--msop-accent-primary);
+  border-radius: var(--msop-radius-md);
+  background-color: var(--msop-card-bg-nested);
+}
+
+html[data-msop-enabled="true"] .msop-quick-course:hover {
+  background-color: var(--msop-card-bg-hover);
+  border-color: var(--msop-border-default);
+  border-inline-start-color: var(--msop-accent-primary);
+}
+
+html[data-msop-enabled="true"] .msop-quick-course__link {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  color: var(--msop-text-primary);
+  text-decoration: none;
+  font-size: var(--msop-font-size-sm);
+  font-weight: 600;
+  line-height: var(--msop-line-height-normal);
+  overflow-wrap: break-word;
+}
+
+html[data-msop-enabled="true"] .msop-quick-course__link:hover {
+  color: var(--msop-accent-text);
+}
+
+html[data-msop-enabled="true"] .msop-quick-course__pin {
+  flex-shrink: 0;
+  min-inline-size: 1.75rem;
+  min-block-size: 1.75rem;
+  padding: var(--msop-space-2xs);
+  border: var(--msop-border-width) solid var(--msop-border-subtle);
+  border-radius: var(--msop-radius-sm);
+  background-color: var(--msop-surface-elevated-1);
+  color: var(--msop-text-secondary);
+  font-size: var(--msop-font-size-xs);
+  cursor: pointer;
+}
+
+html[data-msop-enabled="true"] .msop-quick-course__pin[aria-pressed="true"] {
+  background-color: var(--msop-accent-subtle);
+  border-color: var(--msop-accent-primary);
+  color: var(--msop-accent-text);
+}
+
+@media (min-width: 64rem) {
+  html[data-msop-enabled="true"] body#page-my-index #block-region-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--msop-density-gap);
+    align-items: start;
+  }
+
+  html[data-msop-enabled="true"] body#page-my-index #block-region-content > a.visually-hidden-focusable {
+    position: absolute;
+  }
+
+  html[data-msop-enabled="true"] body#page-my-index #block-region-content > :is(span[id^="sb-"], .skip-block-to) {
+    display: none;
+  }
+
+  html[data-msop-enabled="true"] body#page-my-index #block-region-content > .block {
+    margin-block-end: var(--msop-space-0);
+    min-inline-size: 0;
+  }
+
+  html[data-msop-enabled="true"] body#page-my-index #block-region-content > :is(.block_myoverview, .block_calendar_month, .block-region-header) {
+    grid-column: 1 / -1;
+  }
+}
+
+html[data-msop-enabled="true"] .block_calendar_month .cal_courses_flt {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  white-space: nowrap;
+}
+
+html[data-msop-enabled="true"] .block_calendar_month .calendartable td,
+html[data-msop-enabled="true"] .block_calendar_month .calendartable th {
+  text-align: center;
+  border-radius: var(--msop-radius-xs);
+}
+
+html[data-msop-enabled="true"] .block_calendar_month .calendartable td.today .day-number-circle {
+  background-color: var(--msop-accent-primary);
+  color: var(--msop-text-on-accent);
+  border-radius: var(--msop-radius-pill);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Screen 2: Course View
+   ========================================================================== */
+html[data-msop-enabled="true"] :is(body#page-course-view-topics, body#page-course-view-section-topics, body#page-course-overview) .course-content .section-list .activity-item {
+  border-inline-start: 3px solid transparent;
+}
+
+html[data-msop-enabled="true"] :is(body#page-course-view-topics, body#page-course-view-section-topics, body#page-course-overview) .course-content .section-list .activity-item:hover {
+  border-inline-start-color: var(--msop-accent-primary);
+}
+
+html[data-msop-enabled="true"] .course-content .sectionname {
+  font-size: var(--msop-font-size-xl);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Screen 3: Assignments
+   ========================================================================== */
+html[data-msop-enabled="true"] body#page-mod-assign-view .activity-header {
+  background-color: var(--msop-card-bg-nested);
+  border: var(--msop-border-width) solid var(--msop-card-border);
+  border-radius: var(--msop-radius-md);
+  padding: var(--msop-space-md);
+  margin-block-end: var(--msop-density-gap);
+}
+
+html[data-msop-enabled="true"] body#page-mod-assign-view .activity-header:not(:has(.date-item, .completion-info, .activity-description)) {
+  display: none;
+}
+
+html[data-msop-enabled="true"] body#page-mod-assign-view .activity-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--msop-space-xs) var(--msop-space-md);
+}
+
+html[data-msop-enabled="true"] body#page-mod-assign-view .activity-dates .date-item {
+  padding: var(--msop-space-2xs) var(--msop-space-sm);
+  border: var(--msop-border-width) solid var(--msop-border-subtle);
+  border-radius: var(--msop-radius-sm);
+  background-color: var(--msop-surface-elevated-1);
+  font-size: var(--msop-font-size-sm);
+}
+
+html[data-msop-enabled="true"] body#page-mod-assign-view .activity-dates .date-item-label {
+  color: var(--msop-text-secondary);
+  font-weight: 600;
+}
+
+html[data-msop-enabled="true"] body#page-mod-assign-view .submissionstatustable h3 {
+  font-size: var(--msop-font-size-xl);
+  font-weight: 700;
+  margin-block-end: var(--msop-space-xs);
+}
+
+html[data-msop-enabled="true"] body#page-mod-assign-view .submissionstatustable th.cell {
+  inline-size: 35%;
+  color: var(--msop-text-secondary);
+  font-weight: 600;
+}
+
+html[data-msop-enabled="true"] body#page-mod-assign-view .submissionstatustable td.cell {
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Screen 4: Quizzes (View, Attempt, Review)
+   ========================================================================== */
+@media (min-width: 48rem) {
+  html[data-msop-enabled="true"] .que {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    gap: var(--msop-space-md);
+    align-items: start;
+  }
+
+  html[data-msop-enabled="true"] .que .info,
+  html[data-msop-enabled="true"] .que .content {
+    float: none;
+    inline-size: auto;
+    margin: var(--msop-space-0);
+  }
+}
+
+html[data-msop-enabled="true"] .que .answer > div {
+  padding: var(--msop-space-xs) var(--msop-space-sm);
+  border-radius: var(--msop-radius-sm);
+  border: var(--msop-border-width) solid transparent;
+  margin-block-end: var(--msop-space-2xs);
+}
+
+html[data-msop-enabled="true"] .que .answer > div:hover {
+  background-color: var(--msop-surface-elevated-3);
+  border-color: var(--msop-border-subtle);
+}
+
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qn_buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.15rem, 1fr));
+  gap: var(--msop-space-2xs);
+}
+
+html[data-msop-enabled="true"] .path-mod-quiz #mod_quiz_navblock .qnbutton {
+  float: none;
+  inline-size: 100%;
+  margin: var(--msop-space-0);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-msop-enabled="true"] :is(table.quizreviewsummary, table.quizattemptsummary) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Screen 5: Grades
+   ========================================================================== */
+html[data-msop-enabled="true"] table.user-grade :is(.column-weight, .column-grade, .column-range, .column-percentage, .column-contributiontocoursetotal),
+html[data-msop-enabled="true"] body#page-grade-report-overview-index table.generaltable td.c1 {
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-msop-enabled="true"] table.user-grade :is(.baggt, .baggb) {
+  border-top: var(--msop-border-width-thick) solid var(--msop-border-default);
+  font-weight: 700;
+}
+
+html[data-msop-enabled="true"] .tertiary-navigation {
+  margin-block-end: var(--msop-space-md);
+}
+
+/* ==========================================================================
+   Screen 6: Login Page
+   ========================================================================== */
+html[data-msop-enabled="true"] body#page-login-index .login-container {
+  max-inline-size: 28rem;
+  margin-inline: auto;
+}
+
+html[data-msop-enabled="true"] body#page-login-index .login-form .form-control,
+html[data-msop-enabled="true"] body#page-login-index #loginbtn {
+  min-block-size: 2.75rem;
+}
